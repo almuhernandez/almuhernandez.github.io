@@ -80,7 +80,7 @@ const talkPhotos=[coverPhotos.auditorium,localPhoto('/images/service-teaching-sc
 {kind==='consulting'?<>
 <section class="ed-section consult-overview service-section-heading">
 <p class="ed-kicker">{en?'PRACTICAL CONSULTING':'CONSULTORÍA PRÁCTICA'}</p>
-<h2>{en?'Put your data to work.':'Pon tus datos a trabajar.'}</h2>
+<h2>{en?'Put your data to work':'Pon tus datos a trabajar'}</h2>
 <div class="consult-feature-grid">
 {consultingAreas.map((area,n)=><article class:list={['consult-feature',{'feature-business':n===0}]}>
 <header><span class="feature-index">{String(n+1).padStart(2,'0')}</span><h3>{area.title}</h3><p>{area.text}</p></header>
