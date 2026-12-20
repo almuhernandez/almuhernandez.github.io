@@ -8,6 +8,7 @@ const { locale = 'es' } = Astro.props;
 const items = navigation[locale];
 const ui = sharedUi[locale];
 const currentPath = Astro.url.pathname.replace(/\/$/,'') || '/';
+const isHome = currentPath === '/' || currentPath === '/es';
 const enHref=alternatePath(currentPath,'en');
 const esHref=alternatePath(currentPath,'es');
 const hasPageSwitcher=currentPath.startsWith('/projects/')||currentPath.startsWith('/es/proyectos/')||currentPath.startsWith('/proyectos/')||currentPath.startsWith('/en/projects/');
@@ -57,7 +58,7 @@ const hasPageSwitcher=currentPath.startsWith('/projects/')||currentPath.startsWi
           <li class="nav-main-item">
             <a
               href={item.href}
-              aria-current={(currentPath === (item.href.replace(/\/$/,'') || '/') || (item.href.endsWith('/blog/') && currentPath.startsWith(item.href))) ? 'page' : undefined}
+              aria-current={(isHome ? item.href === (locale==='en'?'/':'/es/') : (currentPath === (item.href.replace(/\/$/,'') || '/') || (item.href.endsWith('/blog/') && currentPath.startsWith(item.href)))) ? 'page' : undefined}
             >
               {item.label}
             </a>
@@ -115,3 +116,8 @@ const hasPageSwitcher=currentPath.startsWith('/projects/')||currentPath.startsWi
     });
   });
 </script>
+
+<style>
+.site-header .primary-navigation > .nav-main-item > a {background:transparent!important;color:var(--color-ink)!important;font-weight:400;text-decoration:none;box-shadow:none;border:0;padding:.5rem .85rem}
+.site-header .primary-navigation > .nav-main-item > a[aria-current="page"] {background:var(--color-aubergine)!important;color:white!important;font-weight:700;text-decoration:none!important}
+</style>
