@@ -79,7 +79,8 @@ const talkPhotos=[coverPhotos.auditorium,localPhoto('/images/service-teaching-sc
 <div class="ed-hero"><img src={images[idx]} alt="" fetchpriority="high"/><div><blockquote>{kind==='consulting'?(en?'The key is connecting the business problem to the right analysis and technology.':'Hace falta conectar el problema de negocio con el análisis y la tecnología adecuados.'):kind==='training'?(en?'Not every team needs to learn the same things.':'No todos los equipos necesitan aprender lo mismo.'):(en?'Good analysis starts with the right questions, not the tools.':'Un buen análisis no empieza en Python, SQL o Power BI. Empieza entendiendo el problema y formulando las preguntas correctas.')}</blockquote></div></div>
 {kind==='consulting'?<>
 <section class="ed-section consult-overview">
-<h2>{en?'How I can help':'En qué puedo ayudarte'}</h2>
+<p class="ed-kicker">{en?'APPLIED CONSULTING':'CONSULTORÍA APLICADA'}</p>
+<h2>{en?'Put your data to work.':'Pon tus datos a trabajar.'}</h2>
 <div class="consult-feature-grid">
 {consultingAreas.map((area,n)=><article class:list={['consult-feature',{'feature-business':n===0}]}>
 <header><span class="feature-index">{String(n+1).padStart(2,'0')}</span><h3>{area.title}</h3><p>{area.text}</p></header>
