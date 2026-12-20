@@ -57,7 +57,7 @@ const hasPageSwitcher=currentPath.startsWith('/projects/')||currentPath.startsWi
           <li class:list={{ 'nav-service': 'variant' in item }}>
             <a
               href={item.href}
-              aria-current={currentPath === item.href ? 'page' : undefined}
+              aria-current={(currentPath === item.href || (item.href.endsWith('/blog/') && currentPath.startsWith(item.href))) ? 'page' : undefined}
             >
               {item.label}
             </a>
