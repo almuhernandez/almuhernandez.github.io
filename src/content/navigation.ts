@@ -7,9 +7,10 @@ export const navigation:Record<Locale,NavigationItem[]>={
   en:[{label:'Home',href:'/'},{label:'Services',href:'/services/'},{label:'About me',href:'/about/'},{label:'Blog',href:'/blog/'},{label:"Let's talk",href:'/#hablemos'}],
 };
 
-const pairs:[string,string][]=[['/','/es/'],['/about/','/es/sobre-mi/'],['/experience/','/es/experiencia/'],['/projects/','/es/proyectos/'],['/teaching/','/es/docencia/'],['/contact/','/es/contacto/'],['/services/','/es/servicios/'],['/students/','/es/estudiantes/'],['/resources/','/es/recursos/'],['/blog/','/es/blog/'],['/cv/','/es/cv/']];
+const pairs:[string,string][]=[['/consulting/','/es/consultoria/'],['/training/','/es/formacion/'],['/consulting/case-studies/','/es/consultoria/casos-de-uso/'],['/','/es/'],['/about/','/es/sobre-mi/'],['/experience/','/es/experiencia/'],['/projects/','/es/proyectos/'],['/teaching/','/es/docencia/'],['/contact/','/es/contacto/'],['/services/','/es/servicios/'],['/students/','/es/estudiantes/'],['/resources/','/es/recursos/'],['/blog/','/es/blog/'],['/cv/','/es/cv/']];
 export const alternatePath=(path:string,target:Locale)=>{
   const legacyToCanonical:Record<string,string>={'/sobre-mi/':'/es/sobre-mi/','/experiencia/':'/es/experiencia/','/docencia/':'/es/docencia/','/contacto/':'/es/contacto/','/servicios/':'/es/servicios/','/estudiantes/':'/es/estudiantes/'};
+  path=path.endsWith('/')?path:path+'/';
   path=legacyToCanonical[path]??path;
   for(const[en,es]of pairs){
     if(path===en||path===es)return target==='en'?en:es;
