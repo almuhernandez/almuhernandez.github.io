@@ -9,7 +9,7 @@ const items=posts.length?posts.map(p=>({title:p.title[locale],symbol:p.symbol,hr
 ---
 <section class="latest-posts" aria-labelledby="latest-title">
   <div class="latest-heading"><div><p class="latest-eyebrow">{en?'Ideas and knowledge':'Ideas y conocimiento'}</p><h2 id="latest-title">{en?'My professional perspective.':'Mi mirada profesional.'}</h2></div><a class="latest-link" href={en?'/blog/':'/es/blog/'}>{en?'Visit the blog':'Ir al blog'} ↗</a></div>
-  <div class="latest-controls"><button type="button" data-post-dir="-1" aria-label={en?'Previous posts':'Publicaciones anteriores'}>←</button><button type="button" data-post-dir="1" aria-label={en?'Next posts':'Publicaciones siguientes'}>→</button></div>
+  <div class="latest-controls"><button type="button" class="latest-pause" aria-pressed="false" data-play={en?'Play':'Reproducir'} data-pause={en?'Pause':'Pausar'}>{en?'Pause':'Pausar'}</button></div>
   <div class="latest-track" tabindex="0" aria-label={en?'Latest posts':'Últimas publicaciones'}>
     {items.map(item=><article class="latest-card"><div class="latest-art" aria-hidden="true">{item.symbol}</div><p class="latest-meta">{item.date||(en?'Coming soon':'Próximamente')}</p><h3>{item.href?<a href={item.href}>{item.title}</a>:item.title}</h3></article>)}
   </div>
@@ -17,14 +17,30 @@ const items=posts.length?posts.map(p=>({title:p.title[locale],symbol:p.symbol,hr
 <script>
 document.querySelectorAll<HTMLElement>('.latest-posts').forEach(section=>{
  const track=section.querySelector<HTMLElement>('.latest-track');
- if(!track)return;
- section.querySelectorAll<HTMLButtonElement>('[data-post-dir]').forEach(button=>button.addEventListener('click',()=>{
+ const button=section.querySelector<HTMLButtonElement>('.latest-pause');
+ if(!track||!button)return;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
+ let paused=reduced.matches, hovering=false, focused=false;
+ const update=()=>{button.setAttribute('aria-pressed',String(paused));button.textContent=paused?button.dataset.play!:button.dataset.pause!};
+ update();
+ button.addEventListener('click',()=>{paused=!paused;update()});
+ track.addEventListener('mouseenter',()=>hovering=true);
+ track.addEventListener('mouseleave',()=>hovering=false);
+ track.addEventListener('focusin',()=>focused=true);
+ track.addEventListener('focusout',()=>focused=false);
+ track.addEventListener('touchstart',()=>{paused=true;update()},{passive:true});
+ reduced.addEventListener('change',()=>{paused=reduced.matches;update()});
+ window.setInterval(()=>{
+ if(paused||hovering||focused||document.hidden||track.scrollWidth<=track.clientWidth+2)return;
  const first=track.querySelector<HTMLElement>('.latest-card');
  const step=(first?.getBoundingClientRect().width??track.clientWidth)+20;
- track.scrollBy({left:Number(button.dataset.postDir)*step,behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
- }));
+ const end=track.scrollLeft+track.clientWidth>=track.scrollWidth-3;
+ track.scrollTo({left:end?0:Math.min(track.scrollLeft+step,track.scrollWidth-track.clientWidth),behavior:reduced.matches?'auto':'smooth'});
+ },4000);
 });
 </script>
 <style>
 .latest-posts{background:#e9e1d9;padding:clamp(48px,7vw,100px) clamp(25px,7vw,120px);color:#242124}.latest-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap}.latest-eyebrow,.latest-meta{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#4b123b;margin:0 0 12px}.latest-heading h2{font:400 clamp(38px,5vw,75px)/1.12 'Playfair Display',Georgia,serif;letter-spacing:-.045em;margin:0}.latest-link{color:#4b123b;font-weight:700;font-size:12px;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:5px}.latest-controls{display:flex;justify-content:flex-end;gap:8px;margin:22px 0 14px}.latest-controls button{border:1px solid #4b123b;background:transparent;color:#4b123b;width:42px;height:42px;font-size:20px;cursor:pointer}.latest-controls button:hover,.latest-controls button:focus-visible{background:#4b123b;color:white}.latest-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-color:#4b123b #e9e1d9}.latest-card{scroll-snap-align:start;background:#f1e8de;min-width:0;padding:0 0 22px}.latest-art{aspect-ratio:1.55;display:grid;place-items:center;background:#171717;color:#e9c75f;font:400 clamp(55px,9vw,110px)/1 Georgia,serif;margin-bottom:20px}.latest-card:nth-child(4n+2) .latest-art{background:#4b123b}.latest-card:nth-child(4n+3) .latest-art{background:#e9c75f;color:#4b123b}.latest-card:nth-child(4n+4) .latest-art{background:#f1e8de;color:#4b123b;border:1px solid #d9cbc2}.latest-meta,.latest-card h3{margin-inline:20px}.latest-card h3{font:400 clamp(23px,2.4vw,34px)/1.2 'Playfair Display',Georgia,serif;color:#4b123b;margin-block:0}.latest-card h3 a{color:inherit}@media(max-width:900px){.latest-track{grid-auto-columns:calc((100% - 20px)/2)}}@media(max-width:580px){.latest-track{grid-auto-columns:88%}}
+
+.latest-controls{margin:8px 0 12px}.latest-controls .latest-pause{width:auto;height:auto;padding:5px 12px;font-size:12px}.latest-art{aspect-ratio:1.55;background:#e8ddd5!important;color:#4b123b!important;position:relative;overflow:hidden;font-size:clamp(55px,9vw,100px)}.latest-card:nth-child(3n+2) .latest-art{background:#d7d0e4!important}.latest-card:nth-child(3n+3) .latest-art{background:#cdd7d6!important}.latest-art:before,.latest-art:after{content:'';position:absolute;border:1px solid currentColor;opacity:.22;width:55%;aspect-ratio:1;transform:rotate(25deg);pointer-events:none}.latest-art:after{width:37%;transform:rotate(-25deg)}.latest-card{background:transparent;text-align:center}.latest-card h3{font-size:clamp(21px,2.1vw,30px)}
 </style>
