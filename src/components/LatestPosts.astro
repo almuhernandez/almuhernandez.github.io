@@ -5,48 +5,30 @@ interface Props { locale: Locale }
 const {locale}=Astro.props;
 const en=locale==='en';
 const posts=featuredPosts().slice(0,6);
-const items=posts.length?posts.map(p=>({title:p.title[locale],symbol:p.symbol,href:p.href[locale],date:p.date,cover:p.cover})):Array.from({length:5},(_,i)=>({title:en?'Featured article '+(i+1):'Artículo destacado '+(i+1),symbol:['✳','◈','⌁','▤','◉'][i],href:'',date:'',cover:undefined}));
+const photos=["/images/service-consulting.webp","/images/service-training.webp","/images/service-teaching.webp","/images/customer-behaviour-dashboard.webp","/images/hero-cafe.webp"];
+const sampleTitles=en?['What should we really measure?','Learning analytics beyond the tools','The role of critical thinking in the AI era','What data can tell us about our customers','Making room for curiosity']:['¿Qué merece realmente la pena medir?','Aprender Analytics más allá de las herramientas','El pensamiento crítico en la era de la IA','Lo que los datos nos cuentan sobre nuestros clientes','Hacer espacio para la curiosidad'];
+const items=posts.length?posts.map((p,i)=>({title:p.title[locale],href:p.href[locale],date:p.date,cover:p.cover||photos[i%photos.length]})):sampleTitles.map((title,i)=>({title,href:'',date:'',cover:photos[i]}));
 ---
 <section class="latest-posts" aria-labelledby="latest-title">
-  <div class="latest-heading"><div><p class="latest-eyebrow">{en?'Articles and reflections':'Artículos y reflexiones'}</p><h2 id="latest-title">{en?'My Perspective':'Mi Mirada'}</h2><p class="latest-intro">{en?'A space to share what I learn, what concerns me and what makes me think.':'Un espacio para compartir lo que aprendo, lo que me inquieta y lo que me invita a pensar.'}</p></div><a class="latest-link" href={en?'/blog/':'/es/blog/'}>{en?'Explore articles':'Explorar artículos'} ↗</a></div>
-  <div class="latest-controls"><button type="button" class="latest-pause" aria-pressed="false" data-play={en?'Play':'Reproducir'} data-pause={en?'Pause':'Pausar'}>{en?'Pause':'Pausar'}</button></div>
-  <div class="latest-track" tabindex="0" aria-label={en?'Latest posts':'Últimas publicaciones'}>
-    {items.map(item=><article class="latest-card"><div class="latest-art" aria-hidden="true">{item.cover?<img src={item.cover} alt="" loading="lazy"/>:<><span class="featured-placeholder-brand">ALMU HERNÁNDEZ</span><span class="featured-placeholder-symbol">{item.symbol}</span><span class="featured-placeholder-label">{en?"Featured article":"Artículo destacado"}</span></>}</div><p class="latest-meta">{item.date||(en?'Coming soon':'Próximamente')}</p><h3>{item.href?<a href={item.href}>{item.title}</a>:item.title}</h3></article>)}
+  <div class="latest-heading"><div><h2 id="latest-title">Blog</h2><p class="latest-intro">{en?'A space to share what I learn, what concerns me and what makes me think.':'Un espacio para compartir lo que aprendo, lo que me inquieta y lo que me invita a pensar.'}</p></div><a class="latest-link" href={en?'/blog/':'/es/blog/'}>{en?'Explore blog':'Explorar blog'} ↗</a></div>
+  <div class="latest-track" tabindex="0" aria-label={en?'Featured posts':'Artículos destacados'}>
+    {items.map(item=><article class="latest-card"><div class="latest-art"><img src={item.cover} alt="" loading="lazy" decoding="async"/></div><p class="latest-meta">{item.date||(en?'Coming soon':'Próximamente')}</p><h3>{item.href?<a href={item.href}>{item.title}</a>:item.title}</h3></article>)}
   </div>
 </section>
-<script>
-document.querySelectorAll<HTMLElement>('.latest-posts').forEach(section=>{
- const track=section.querySelector<HTMLElement>('.latest-track');
- const button=section.querySelector<HTMLButtonElement>('.latest-pause');
- if(!track||!button)return;
- const reduced=window.matchMedia('(prefers-reduced-motion: reduce)');
- let paused=reduced.matches, hovering=false, focused=false;
- const update=()=>{button.setAttribute('aria-pressed',String(paused));button.textContent=paused?button.dataset.play!:button.dataset.pause!};
- update();
- button.addEventListener('click',()=>{paused=!paused;update()});
- track.addEventListener('mouseenter',()=>hovering=true);
- track.addEventListener('mouseleave',()=>hovering=false);
- track.addEventListener('focusin',()=>focused=true);
- track.addEventListener('focusout',()=>focused=false);
- track.addEventListener('touchstart',()=>{paused=true;update()},{passive:true});
- reduced.addEventListener('change',()=>{paused=reduced.matches;update()});
- window.setInterval(()=>{
- if(paused||hovering||focused||document.hidden||track.scrollWidth<=track.clientWidth+2)return;
- const first=track.querySelector<HTMLElement>('.latest-card');
- const step=(first?.getBoundingClientRect().width??track.clientWidth)+20;
- const end=track.scrollLeft+track.clientWidth>=track.scrollWidth-3;
- track.scrollTo({left:end?0:Math.min(track.scrollLeft+step,track.scrollWidth-track.clientWidth),behavior:reduced.matches?'auto':'smooth'});
- },4000);
-});
-</script>
 <style>
-.latest-posts{background:#e9e1d9;padding:clamp(48px,7vw,100px) clamp(25px,7vw,120px);color:#242124}.latest-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap}.latest-eyebrow,.latest-meta{font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#4b123b;margin:0 0 12px}.latest-heading h2{font:400 clamp(38px,5vw,75px)/1.12 'Playfair Display',Georgia,serif;letter-spacing:-.045em;margin:0}.latest-link{color:#4b123b;font-weight:700;font-size:12px;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:5px}.latest-controls{display:flex;justify-content:flex-end;gap:8px;margin:22px 0 14px}.latest-controls button{border:1px solid #4b123b;background:transparent;color:#4b123b;width:42px;height:42px;font-size:20px;cursor:pointer}.latest-controls button:hover,.latest-controls button:focus-visible{background:#4b123b;color:white}.latest-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 40px)/3);gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-color:#4b123b #e9e1d9}.latest-card{scroll-snap-align:start;background:#f1e8de;min-width:0;padding:0 0 22px}.latest-art{aspect-ratio:1.55;display:grid;place-items:center;background:#171717;color:#e9c75f;font:400 clamp(55px,9vw,110px)/1 Georgia,serif;margin-bottom:20px}.latest-card:nth-child(4n+2) .latest-art{background:#4b123b}.latest-card:nth-child(4n+3) .latest-art{background:#e9c75f;color:#4b123b}.latest-card:nth-child(4n+4) .latest-art{background:#f1e8de;color:#4b123b;border:1px solid #d9cbc2}.latest-meta,.latest-card h3{margin-inline:20px}.latest-card h3{font:400 clamp(23px,2.4vw,34px)/1.2 'Playfair Display',Georgia,serif;color:#4b123b;margin-block:0}.latest-card h3 a{color:inherit}@media(max-width:900px){.latest-track{grid-auto-columns:calc((100% - 20px)/2)}}@media(max-width:580px){.latest-track{grid-auto-columns:88%}}
-
-.latest-controls{margin:8px 0 12px}.latest-controls .latest-pause{width:auto;height:auto;padding:5px 12px;font-size:12px}.latest-art{aspect-ratio:1.55;background:#e8ddd5!important;color:#4b123b!important;position:relative;overflow:hidden;font-size:clamp(55px,9vw,100px)}.latest-card:nth-child(3n+2) .latest-art{background:#d7d0e4!important}.latest-card:nth-child(3n+3) .latest-art{background:#cdd7d6!important}.latest-art:before,.latest-art:after{content:'';position:absolute;border:1px solid currentColor;opacity:.22;width:55%;aspect-ratio:1;transform:rotate(25deg);pointer-events:none}.latest-art:after{width:37%;transform:rotate(-25deg)}.latest-card{background:transparent;text-align:center}.latest-card h3{font-size:clamp(21px,2.1vw,30px)}
-
-.latest-posts{background:var(--color-paper);color:var(--color-ink)}.latest-card .latest-art{aspect-ratio:4/5;display:flex;flex-direction:column;justify-content:space-between;align-items:center;padding:20px;background:var(--color-aubergine)!important;color:var(--color-paper)!important}.latest-card:nth-child(3n+2) .latest-art{background:var(--color-accent)!important;color:var(--color-ink)!important}.latest-card:nth-child(3n+3) .latest-art{background:var(--color-ink)!important;color:var(--color-paper)!important}.latest-art:before,.latest-art:after{display:none}.featured-placeholder-brand,.featured-placeholder-label{font:700 11px/1.3 var(--font-sans);letter-spacing:.12em;text-align:center}.featured-placeholder-symbol{font:400 clamp(70px,9vw,120px)/1 Georgia,serif}.latest-art:has(img){padding:0}.latest-art img{width:100%;height:100%;object-fit:cover}
-
-.latest-posts{padding:clamp(32px,4vw,60px) clamp(24px,7vw,100px)}.latest-heading h2{font-size:clamp(32px,4vw,52px)}.latest-track{grid-auto-columns:calc((100% - 60px)/4)}.latest-card .latest-art{aspect-ratio:4/5;max-height:280px}.latest-card h3{font-size:clamp(18px,1.65vw,24px)}.featured-placeholder-symbol{font-size:clamp(45px,6vw,80px)}@media(max-width:900px){.latest-track{grid-auto-columns:calc((100% - 40px)/3)}}@media(max-width:580px){.latest-track{grid-auto-columns:65%}.latest-card .latest-art{max-height:240px}}
-
-.latest-intro{font-size:16px;line-height:1.55;max-width:65ch;margin:12px 0 0;color:var(--color-ink)}
+.latest-posts{background:#faf7f3;color:#1b191b;padding:clamp(32px,4vw,60px) clamp(20px,5vw,75px)}
+.latest-heading,.latest-track{max-width:1280px;margin-inline:auto}
+.latest-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:25px}
+.latest-heading h2{font:700 clamp(15px,1.35vw,19px)/1.4 'DM Sans',sans-serif;letter-spacing:.18em;text-transform:uppercase;margin:0;color:#1b191b}
+.latest-intro{font-size:16px;line-height:1.55;max-width:65ch;margin:12px 0 0}
+.latest-link{color:#4b123b;font-weight:700;font-size:13px;text-decoration:none;border-bottom:1px solid #e5bd32;padding-bottom:5px}
+.latest-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 66px)/4);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:14px;scrollbar-color:#4b123b #f1e8de}
+.latest-card{scroll-snap-align:start;min-width:0;background:transparent}
+.latest-art{aspect-ratio:3/2;overflow:hidden;background:#f1e8de;margin-bottom:14px}
+.latest-art img{display:block;width:100%;height:100%;object-fit:cover}
+.latest-meta{font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#62575f;margin:0 0 7px}
+.latest-card h3{font:400 clamp(18px,1.8vw,25px)/1.2 'Playfair Display',Georgia,serif;color:#4b123b;margin:0;text-wrap:pretty}
+.latest-card h3 a{color:inherit}
+@media(max-width:900px){.latest-track{grid-auto-columns:calc((100% - 44px)/3)}}
+@media(max-width:580px){.latest-track{grid-auto-columns:80%}}
 </style>
