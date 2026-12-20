@@ -189,4 +189,18 @@ eyebrow:'ANALYTICS · IA · CONSULTORÍA · FORMACIÓN',titleA:'Datos e IA para 
 .almu-about-section .almu-about{max-width:1020px;padding:0;background:transparent;grid-template-columns:minmax(0,245px) minmax(0,1fr);gap:clamp(26px,4vw,55px);align-items:center}
 .almu-about-section .almu-about-image{width:100%;max-width:245px;aspect-ratio:4/5;height:auto;align-self:center}
 @media(max-width:800px){.almu-about-section .almu-about{grid-template-columns:1fr;gap:22px}.almu-about-section .almu-about-image{max-width:190px}}
+
+/* Shared editorial grid: portrait in column one, biography across columns two and three. */
+.almu-services,.almu-about-section{padding-inline:clamp(20px,5vw,75px)}
+.almu-services .almu-cards,.almu-services .almu-services-intro,.almu-about-section .almu-about{max-width:1280px}
+.almu-services .almu-cards{gap:22px}
+.almu-services .almu-service-copy{padding:clamp(16px,1.8vw,23px)}
+.almu-services .almu-card h3,.almu-services .almu-card p,.almu-services .almu-card-audience,.almu-services .almu-tags span{text-wrap:pretty}
+.almu-services .almu-card h3{text-wrap:balance}
+.almu-about-section .almu-about{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:center}
+.almu-about-section .almu-about-image{grid-column:1;justify-self:start;margin:0;width:min(100%,290px);max-width:290px;aspect-ratio:4/5}
+.almu-about-section .almu-about-quote{grid-column:2 / 4;width:100%;max-width:none}
+.almu-about-section .almu-about-quote .almu-about-text{max-width:75ch;text-wrap:pretty}
+@media(max-width:850px){.almu-services .almu-cards,.almu-services .almu-services-intro{max-width:650px}.almu-about-section .almu-about{max-width:650px;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:25px}.almu-about-section .almu-about-quote{grid-column:2}.almu-about-section .almu-about-image{width:min(100%,245px)}}
+@media(max-width:600px){.almu-about-section .almu-about{grid-template-columns:1fr;gap:22px}.almu-about-section .almu-about-image{grid-column:1;justify-self:center;width:min(100%,215px)}.almu-about-section .almu-about-quote{grid-column:1}}
 </style>
