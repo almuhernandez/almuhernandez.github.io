@@ -1,17 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import type { Locale } from '../content/i18n';
-interface Props { locale: Locale }
-const {locale}=Astro.props;
+import { categories, latestPosts } from '../content/blog';
+interface Props { locale: Locale; category?: string }
+const {locale,category}=Astro.props;
 const en=locale==='en';
-import { topics, latestPosts } from '../content/blog';
-const posts=latestPosts();
+const selected=categories.find(c=>c.slug===category);
+const posts=latestPosts().filter(p=>p.category===category);
+const root=en?'/blog/':'/es/blog/';
 ---
-<BaseLayout title="Blog" locale={locale} description={en?'Ideas on data, AI and business.':'Ideas sobre datos, IA y negocio.'} alternates={[{locale:'en',href:'/blog/'},{locale:'es',href:'/es/blog/'}]}>
+<BaseLayout title={selected?.title[locale]??'Blog'} locale={locale} description={en?'Ideas on data, AI and business.':'Ideas sobre datos, IA y negocio.'} alternates={[{locale:'en',href:'/blog/'+(category?category+'/':'')},{locale:'es',href:'/es/blog/'+(category?category+'/':'')}]}>
 <div class="resource-page">
-<section class="resource-intro"><h1>Blog</h1><p>{en?<>Ideas and reflections on <strong>data, AI and business.</strong></>:<>Ideas y reflexiones sobre <strong>datos, IA y negocio.</strong></>}</p>{posts.length===0&&<p>{en?'New articles coming soon.':'Próximamente, nuevos artículos.'}</p>}</section>
-<section class="resource-grid library-grid" aria-label={en?'Upcoming articles':'Próximos artículos'}>
-{posts.length>0?posts.map(post=><article class="resource-card library-card"><div class="resource-art" aria-hidden="true"><div class="library-art-symbol">{post.symbol}</div></div><div class="library-card-meta"><span>{post.date}</span></div><h2><a href={post.href[locale]}>{post.title[locale]}</a></h2></article>):topics.map(topic=><article class="resource-card library-card"><div class="resource-art" aria-hidden="true"><div class="library-art-symbol">{topic[2]}</div><span class="art-caption">{topic[en?1:0]}</span></div><div class="library-card-meta"><span>{en?'Coming soon':'Próximamente'}</span></div><h2>{topic[en?1:0]}</h2><p class="resource-subtitle">{en?'Article in preparation.':'Artículo en preparación.'}</p></article>)}
+<section class="resource-intro"><h1>{selected?.title[locale]??'Blog'}</h1>{selected?<a href={root}>{en?'← All categories':'← Todas las categorías'}</a>:<p>{en?<>Ideas and reflections on <strong>data, AI and business.</strong></>:<>Ideas y reflexiones sobre <strong>datos, IA y negocio.</strong></>}</p>}</section>
+<section class="resource-grid library-grid" aria-label={selected?(en?'Articles':'Artículos'):(en?'Categories':'Categorías')}>
+{selected?(posts.length?posts.map(post=><article class="resource-card library-card"><a href={post.href[locale]}><div class="resource-art">{post.cover?<img src={post.cover} alt="" loading="lazy"/>:<span class="library-art-symbol">{post.symbol}</span>}</div><div class="library-card-meta"><span>{post.date}</span></div><h2>{post.title[locale]}</h2></a></article>):Array.from({length:3},(_,i)=><article class="resource-card library-card"><div class="resource-art magazine-placeholder"><span class="magazine-brand">ALMU HERNÁNDEZ</span><span class="magazine-title">{en?'Article':'Artículo'} {String(i+1).padStart(2,'0')}</span><span class="magazine-rule"></span><span class="magazine-symbol">{selected.symbol}</span></div><div class="library-card-meta"><span>{en?'Coming soon':'Próximamente'}</span></div><h2>{en?'Article in preparation':'Artículo en preparación'}</h2></article>)):categories.map(c=><a class="resource-card library-card" href={root+c.slug+'/'}><div class="resource-art magazine-placeholder"><span class="magazine-brand">ALMU HERNÁNDEZ</span><span class="magazine-title">{c.title[locale]}</span><span class="magazine-rule"></span><span class="magazine-symbol">{c.symbol}</span></div><h2>{c.title[locale]}</h2><p class="resource-subtitle">{en?'Explore articles ↗':'Ver artículos ↗'}</p></a>)}
 </section>
 </div>
 </BaseLayout>
@@ -95,4 +97,17 @@ const posts=latestPosts();
 .library-count{max-width:1280px;padding:0 clamp(20px,4vw,55px);margin:0 auto 30px;color:#5b4a52;font-size:13px}
 .library-grid{max-width:1280px}.library-card{text-align:left}.library-card .resource-art{aspect-ratio:1.55}.library-art-symbol{font:normal 400 clamp(90px,12vw,170px)/1 Georgia,serif;opacity:.82}.library-card .art-caption{font-size:18px}.library-card-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:19px}.library-card-meta span{font:700 10px 'DM Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;border:1px solid #bfaea8;padding:6px 8px}.library-card h2{margin-top:13px}.library-card .resource-subtitle{font-size:15px;line-height:1.6}.library-empty{text-align:center;padding:55px 20px;color:#4b123b}
 @media(max-width:700px){.library-filter-row{grid-template-columns:1fr;gap:0}}
-.library-audience-top{text-align:center;margin:0 auto 44px;padding:25px 20px 28px;border-top:1px solid #d7c8bf;border-bottom:1px solid #d7c8bf}.library-audience-top .library-filter-group{margin:0}.library-audience-top .library-filter-group>span{margin-bottom:17px}.library-audience-top .library-options{justify-content:center;gap:12px}.library-audience-top .library-options button{border-radius:100px;padding:12px 22px}.library-main-filters{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}@media(max-width:850px){.library-main-filters{grid-template-columns:1fr;gap:8px}.library-audience-top{margin-bottom:30px}}</style>
+.library-audience-top{text-align:center;margin:0 auto 44px;padding:25px 20px 28px;border-top:1px solid #d7c8bf;border-bottom:1px solid #d7c8bf}.library-audience-top .library-filter-group{margin:0}.library-audience-top .library-filter-group>span{margin-bottom:17px}.library-audience-top .library-options{justify-content:center;gap:12px}.library-audience-top .library-options button{border-radius:100px;padding:12px 22px}.library-main-filters{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:start}@media(max-width:850px){.library-main-filters{grid-template-columns:1fr;gap:8px}.library-audience-top{margin-bottom:30px}}
+.resource-page{background:var(--color-paper);color:var(--color-ink)}
+.resource-card .magazine-placeholder{aspect-ratio:4/5;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;padding:clamp(20px,3vw,42px);gap:14px;text-align:left;background:var(--color-aubergine);color:var(--color-paper);border:0}
+.resource-card:nth-child(4n+2) .magazine-placeholder{background:var(--color-paper);color:var(--color-aubergine);border:1px solid var(--color-line)}
+.resource-card:nth-child(4n+3) .magazine-placeholder{background:var(--color-accent);color:var(--color-ink)}
+.resource-card:nth-child(4n+4) .magazine-placeholder{background:var(--color-ink);color:var(--color-paper)}
+.magazine-brand{font-size:11px;letter-spacing:.16em;font-weight:700}
+.magazine-title{font:400 clamp(30px,3.8vw,60px)/1.05 var(--font-display);letter-spacing:-.05em;max-width:100%;overflow-wrap:break-word}
+.magazine-rule{width:45px;height:4px;background:var(--color-accent)}
+.resource-card:nth-child(4n+3) .magazine-rule{background:var(--color-aubergine)}
+.magazine-symbol{font:400 clamp(80px,11vw,160px)/1 Georgia,serif;align-self:center;margin:auto;color:inherit;opacity:.8}
+.resource-art img{width:100%;height:100%;object-fit:cover}.resource-card a{color:inherit;text-decoration:none}
+@media(max-width:580px){.magazine-title{font-size:clamp(32px,9vw,54px)}}
+</style>

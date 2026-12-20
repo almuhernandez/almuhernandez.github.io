@@ -1,0 +1,7 @@
+---
+import BlogPage from '../../../components/BlogPage.astro';
+import { categories } from '../../../content/blog';
+export function getStaticPaths(){return categories.map(c=>({params:{category:c.slug}}));}
+const {category}=Astro.params;
+---
+<BlogPage locale="es" category={category} />
