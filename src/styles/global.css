@@ -868,3 +868,7 @@ footer .footer-identity p{margin:0}
 footer .footer-linkedin{display:inline-flex;align-items:center;justify-content:center;color:#4b123b;text-decoration:none;line-height:1}
 footer .footer-linkedin:hover{color:#171717}
 footer .footer-linkedin svg{display:block}
+
+/* Separate locale controls from primary navigation. */
+@media(min-width:901px){.site-header .primary-navigation>.language-switch{margin-inline-start:clamp(18px,2.4vw,42px);padding-inline-start:18px;border-inline-start:1px solid #4b123b33}}
+@media(max-width:900px){.site-header .primary-navigation>.language-switch{margin-block-start:8px;padding-block-start:8px}}

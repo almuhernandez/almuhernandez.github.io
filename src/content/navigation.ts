@@ -3,8 +3,8 @@ import type { Locale } from './i18n';
 type NavigationLink={label:string;href:string;variant?:'service'};
 type NavigationItem=NavigationLink|{label:string;children:NavigationLink[]};
 export const navigation:Record<Locale,NavigationItem[]>={
-  es:[{label:'Inicio',href:'/es/#inicio'},{label:'Servicios',href:'/es/#servicios',variant:'service'},{label:'Sobre mí',href:'/es/#sobre-mi'},{label:'Hablemos',href:'/es/#hablemos'},{label:'Blog',href:'/es/blog/'}],
-  en:[{label:'Home',href:'/#inicio'},{label:'Services',href:'/#servicios',variant:'service'},{label:'About me',href:'/#sobre-mi'},{label:"Let's talk",href:'/#hablemos'},{label:'Blog',href:'/blog/'}],
+  es:[{label:'Inicio',href:'/es/#inicio'},{label:'Servicios',href:'/es/#servicios',variant:'service'},{label:'Sobre mí',href:'/es/#sobre-mi'},{label:'Blog',href:'/es/blog/'},{label:'Hablemos',href:'/es/#hablemos'}],
+  en:[{label:'Home',href:'/#inicio'},{label:'Services',href:'/#servicios',variant:'service'},{label:'About me',href:'/#sobre-mi'},{label:'Blog',href:'/blog/'},{label:"Let's talk",href:'/#hablemos'}],
 };
 
 const pairs:[string,string][]=[['/','/es/'],['/about/','/es/sobre-mi/'],['/experience/','/es/experiencia/'],['/projects/','/es/proyectos/'],['/teaching/','/es/docencia/'],['/contact/','/es/contacto/'],['/services/','/es/servicios/'],['/students/','/es/estudiantes/'],['/resources/','/es/recursos/'],['/blog/','/es/blog/'],['/cv/','/es/cv/']];

@@ -4,20 +4,14 @@ import type { Locale } from '../content/i18n';
 interface Props { locale: Locale }
 const {locale}=Astro.props;
 const en=locale==='en';
-const topics=[
-  ['Analytics','Analytics','▥'],
-  ['Inteligencia artificial','Artificial intelligence','✳'],
-  ['Estrategia de datos','Data strategy','▦'],
-  ['Visualización de datos','Data visualization','◉'],
-  ['Aprendizaje y formación','Learning and training','⌁'],
-  ['Datos y negocio','Data and business','↗'],
-];
+import { topics, latestPosts } from '../content/blog';
+const posts=latestPosts();
 ---
 <BaseLayout title="Blog" locale={locale} description={en?'Ideas on data, AI and business.':'Ideas sobre datos, IA y negocio.'} alternates={[{locale:'en',href:'/blog/'},{locale:'es',href:'/es/blog/'}]}>
 <div class="resource-page">
-<section class="resource-intro"><h1>Blog</h1><p>{en?<>Ideas and reflections on <strong>data, AI and business.</strong></>:<>Ideas y reflexiones sobre <strong>datos, IA y negocio.</strong></>}</p><p>{en?'New articles coming soon.':'Próximamente, nuevos artículos.'}</p></section>
+<section class="resource-intro"><h1>Blog</h1><p>{en?<>Ideas and reflections on <strong>data, AI and business.</strong></>:<>Ideas y reflexiones sobre <strong>datos, IA y negocio.</strong></>}</p>{posts.length===0&&<p>{en?'New articles coming soon.':'Próximamente, nuevos artículos.'}</p>}</section>
 <section class="resource-grid library-grid" aria-label={en?'Upcoming articles':'Próximos artículos'}>
-{topics.map(topic=><article class="resource-card library-card"><div class="resource-art" aria-hidden="true"><div class="library-art-symbol">{topic[2]}</div><span class="art-caption">{topic[en?1:0]}</span></div><div class="library-card-meta"><span>{en?'Coming soon':'Próximamente'}</span></div><h2>{topic[en?1:0]}</h2><p class="resource-subtitle">{en?'Article in preparation.':'Artículo en preparación.'}</p></article>)}
+{posts.length>0?posts.map(post=><article class="resource-card library-card"><div class="resource-art" aria-hidden="true"><div class="library-art-symbol">{post.symbol}</div></div><div class="library-card-meta"><span>{post.date}</span></div><h2><a href={post.href[locale]}>{post.title[locale]}</a></h2></article>):topics.map(topic=><article class="resource-card library-card"><div class="resource-art" aria-hidden="true"><div class="library-art-symbol">{topic[2]}</div><span class="art-caption">{topic[en?1:0]}</span></div><div class="library-card-meta"><span>{en?'Coming soon':'Próximamente'}</span></div><h2>{topic[en?1:0]}</h2><p class="resource-subtitle">{en?'Article in preparation.':'Artículo en preparación.'}</p></article>)}
 </section>
 </div>
 </BaseLayout>
