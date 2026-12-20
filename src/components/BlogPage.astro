@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import type { Locale } from '../content/i18n';
-import { categories, latestPosts } from '../content/blog';
+import { categories, latestPosts, blogMockups } from '../content/blog';
 interface Props { locale: Locale; category?: string }
 const {locale,category}=Astro.props;
 const en=locale==='en';
@@ -10,8 +10,9 @@ const posts=latestPosts();
 const root=en?'/blog/':'/es/blog/';
 const cards=categories.flatMap((c,i)=>{
  const published=posts.filter(p=>p.category===c.slug);
+ const mock=blogMockups.find(p=>p.category===c.slug);
  return published.length?published.map(p=>({category:c.slug,label:c.title[locale],title:p.title[locale],href:p.href[locale],date:p.date,cover:p.cover,index:i})):
- [{category:c.slug,label:c.title[locale],title:en?'Article in preparation':'Artículo en preparación',href:'',date:'',cover:undefined,index:i}];
+ [{category:c.slug,label:c.title[locale],title:mock?.title[locale]??(en?'Article in preparation':'Artículo en preparación'),href:'',date:'',cover:mock?.cover,index:i}];
 });
 ---
 <BaseLayout title="Blog" locale={locale} description={en?'Articles and reflections on learning, data, AI, business and life.':'Artículos y reflexiones sobre aprendizaje, datos, IA, negocio y vida.'} alternates={[{locale:'en',href:'/blog/'},{locale:'es',href:'/es/blog/'}]}>
@@ -44,4 +45,6 @@ document.querySelectorAll<HTMLElement>('.blog-library').forEach(library=>{
 .blog-library{background:var(--color-paper);color:var(--color-ink);padding:clamp(25px,4vw,60px) clamp(18px,5vw,75px) 65px}.blog-intro{text-align:center;margin:0 auto 30px}.blog-intro h1{max-width:none;color:var(--color-aubergine);font-size:clamp(52px,7vw,100px);font-style:italic;line-height:1.1;margin-bottom:16px}.blog-intro p{margin:0;font-size:clamp(16px,1.3vw,19px)}.blog-filters{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;justify-content:safe center;padding:8px 0 15px;margin:0 auto 25px;max-width:1300px}.blog-filters button{flex:none;white-space:nowrap;border:1px solid var(--color-line);background:transparent;color:var(--color-ink);padding:10px 14px;font:600 13px var(--font-sans);cursor:pointer}.blog-filters button[aria-pressed=true]{background:var(--color-aubergine);color:var(--color-paper);border-color:var(--color-aubergine)}.blog-articles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px;max-width:1060px;margin:auto}.blog-article[hidden]{display:none}.blog-cover{aspect-ratio:4/3;overflow:hidden;background:var(--color-aubergine);color:var(--color-paper);position:relative}.blog-cover img{width:100%;height:100%;object-fit:cover}.cover-placeholder{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(15px,2vw,28px);position:relative}.cover-placeholder span{font-size:10px;letter-spacing:.13em;font-weight:700}.cover-placeholder strong{font:400 clamp(22px,3vw,42px)/1.08 var(--font-display);letter-spacing:-.035em;max-width:100%}.cover-placeholder i{width:42px;height:4px;background:var(--color-accent)}.cover-placeholder small{font-size:11px;opacity:.85}.cover-1,.cover-4{background:var(--color-paper);color:var(--color-aubergine);border:1px solid var(--color-line)}.cover-2,.cover-5{background:var(--color-accent);color:var(--color-ink)}.cover-2 i,.cover-5 i{background:var(--color-aubergine)}.cover-3{background:var(--color-ink)}.blog-meta{font-size:11px;color:var(--color-muted);margin:14px 0 7px}.blog-article h2{font:400 clamp(20px,2vw,27px)/1.2 var(--font-display);color:var(--color-aubergine);margin:0}.blog-article h2 a{color:inherit}@media(max-width:750px){.blog-articles{grid-template-columns:repeat(2,minmax(0,1fr))}.blog-filters{justify-content:flex-start}}@media(max-width:450px){.blog-articles{grid-template-columns:1fr}}
 
 .blog-intro .blog-eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--color-aubergine);margin:0 0 12px}
+
+.blog-cover{aspect-ratio:3/2}.blog-cover img{display:block}.blog-article h2{text-wrap:pretty}
 </style>

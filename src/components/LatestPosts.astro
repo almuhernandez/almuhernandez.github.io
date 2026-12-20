@@ -1,13 +1,11 @@
 ---
 import type { Locale } from '../content/i18n';
-import { featuredPosts } from '../content/blog';
+import { featuredPosts, blogMockups } from '../content/blog';
 interface Props { locale: Locale }
 const {locale}=Astro.props;
 const en=locale==='en';
 const posts=featuredPosts().slice(0,6);
-const photos=["/images/service-consulting.webp","/images/service-training.webp","/images/service-teaching.webp","/images/customer-behaviour-dashboard.webp","/images/hero-cafe.webp"];
-const sampleTitles=en?['What should we really measure?','Learning analytics beyond the tools','The role of critical thinking in the AI era','What data can tell us about our customers','Making room for curiosity']:['¿Qué merece realmente la pena medir?','Aprender Analytics más allá de las herramientas','El pensamiento crítico en la era de la IA','Lo que los datos nos cuentan sobre nuestros clientes','Hacer espacio para la curiosidad'];
-const items=posts.length?posts.map((p,i)=>({title:p.title[locale],href:p.href[locale],date:p.date,cover:p.cover||photos[i%photos.length]})):sampleTitles.map((title,i)=>({title,href:'',date:'',cover:photos[i]}));
+const items=posts.length?posts.map((p,i)=>({title:p.title[locale],href:p.href[locale],date:p.date,cover:p.cover||blogMockups[i%blogMockups.length].cover})):blogMockups.slice(0,5).map(p=>({title:p.title[locale],href:'',date:'',cover:p.cover}));
 ---
 <section class="latest-posts" aria-labelledby="latest-title">
   <div class="latest-heading"><div><h2 id="latest-title">Blog</h2><p class="latest-intro">{en?'A space to share what I learn, what concerns me and what makes me think.':'Un espacio para compartir lo que aprendo, lo que me inquieta y lo que me invita a pensar.'}</p></div><a class="latest-link" href={en?'/blog/':'/es/blog/'}>{en?'Explore blog':'Explorar blog'} ↗</a></div>
