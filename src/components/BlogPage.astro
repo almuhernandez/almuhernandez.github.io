@@ -24,7 +24,7 @@ const cards=categories.flatMap((c,i)=>{
 </div>
 <section class="blog-articles" aria-label={en?'Articles':'Artículos'}>
 {cards.map(card=><article class="blog-article" data-article-category={card.category} hidden={!!selected&&card.category!==selected.slug}>
-<div class:list={["blog-cover","cover-"+card.index,!card.href&&"brand-mockup"]}>{card.cover?<img src={card.cover} alt="" loading="lazy"/>:<div class="cover-placeholder"><span>ALMU HERNÁNDEZ</span><strong>{card.label}</strong><i></i><small>{en?'Editorial cover in preparation':'Portada editorial en preparación'}</small></div>}</div>
+<div class:list={["blog-cover","cover-"+card.index]}>{card.cover?<img src={card.cover} alt="" loading="lazy"/>:<div class="cover-placeholder"><span>ALMU HERNÁNDEZ</span><strong>{card.label}</strong><i></i><small>{en?'Editorial cover in preparation':'Portada editorial en preparación'}</small></div>}</div>
 <p class="blog-meta">{card.label} · {card.date||(en?'Coming soon':'Próximamente')}</p><h2>{card.href?<a href={card.href}>{card.title}</a>:card.title}</h2>
 </article>)}
 </section>
@@ -48,11 +48,4 @@ document.querySelectorAll<HTMLElement>('.blog-library').forEach(library=>{
 
 .blog-cover{aspect-ratio:3/2}.blog-cover img{display:block}.blog-article h2{text-wrap:pretty}
 
-/* Editorial colour treatment for provisional photography only. */
-.blog-library .blog-cover.brand-mockup{position:relative;isolation:isolate;border:0;background:#f1e8de}
-.blog-library .blog-cover.brand-mockup img{filter:saturate(.58) sepia(.13) contrast(.96);display:block}
-.blog-library .blog-cover.brand-mockup::after{content:'';position:absolute;inset:0;pointer-events:none;background:#e5bd32;mix-blend-mode:soft-light;opacity:.24}
-.blog-library .blog-article:nth-child(3n+2) .blog-cover.brand-mockup::after{background:#4b123b;opacity:.36}
-.blog-library .blog-article:nth-child(3n) .blog-cover.brand-mockup::after{background:#f1e8de;opacity:.32}
-.blog-library .blog-cover.brand-mockup{box-shadow:inset 0 0 0 1px #4b123b10}
 </style>

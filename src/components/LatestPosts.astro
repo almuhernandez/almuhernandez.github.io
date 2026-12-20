@@ -5,12 +5,12 @@ interface Props { locale: Locale }
 const {locale}=Astro.props;
 const en=locale==='en';
 const posts=featuredPosts().slice(0,6);
-const items=posts.length?posts.map((p,i)=>({title:p.title[locale],href:p.href[locale],date:p.date,cover:p.cover||blogMockups[i%blogMockups.length].cover})):blogMockups.slice(0,5).map(p=>({title:p.title[locale],href:'',date:'',cover:p.cover}));
+const items=posts.length?posts.map((p,i)=>({title:p.title[locale],href:p.href[locale],date:p.date,cover:p.cover||blogMockups[i%blogMockups.length].cover})):blogMockups.slice(0,6).map(p=>({title:p.title[locale],href:'',date:'',cover:p.cover}));
 ---
 <section class="latest-posts" aria-labelledby="latest-title">
   <div class="latest-heading"><div><h2 id="latest-title">Blog</h2><p class="latest-intro">{en?'A space to share what I learn, what concerns me and what makes me think.':'Un espacio para compartir lo que aprendo, lo que me inquieta y lo que me invita a pensar.'}</p></div><a class="latest-link" href={en?'/blog/':'/es/blog/'}>{en?'Explore blog':'Explorar blog'} ↗</a></div>
   <div class="latest-track" tabindex="0" aria-label={en?'Featured posts':'Artículos destacados'}>
-    {items.map(item=><article class="latest-card"><div class:list={["latest-art",!item.href&&"brand-mockup"]}><img src={item.cover} alt="" loading="lazy" decoding="async"/></div><p class="latest-meta">{item.date||(en?'Coming soon':'Próximamente')}</p><h3>{item.href?<a href={item.href}>{item.title}</a>:item.title}</h3></article>)}
+    {items.map(item=><article class="latest-card"><div class="latest-art"><img src={item.cover} alt="" loading="lazy" decoding="async"/></div><p class="latest-meta">{item.date||(en?'Coming soon':'Próximamente')}</p><h3>{item.href?<a href={item.href}>{item.title}</a>:item.title}</h3></article>)}
   </div>
 </section>
 <style>
@@ -30,11 +30,4 @@ const items=posts.length?posts.map((p,i)=>({title:p.title[locale],href:p.href[lo
 @media(max-width:900px){.latest-track{grid-auto-columns:calc((100% - 44px)/3)}}
 @media(max-width:580px){.latest-track{grid-auto-columns:80%}}
 
-/* Editorial colour treatment for provisional photography only. */
-.latest-posts .latest-art.brand-mockup{position:relative;isolation:isolate;border:0;background:#f1e8de}
-.latest-posts .latest-art.brand-mockup img{filter:saturate(.58) sepia(.13) contrast(.96);display:block}
-.latest-posts .latest-art.brand-mockup::after{content:'';position:absolute;inset:0;pointer-events:none;background:#e5bd32;mix-blend-mode:soft-light;opacity:.24}
-.latest-posts .latest-card:nth-child(3n+2) .latest-art.brand-mockup::after{background:#4b123b;opacity:.36}
-.latest-posts .latest-card:nth-child(3n) .latest-art.brand-mockup::after{background:#f1e8de;opacity:.32}
-.latest-posts .latest-art.brand-mockup{box-shadow:inset 0 0 0 1px #4b123b10}
 </style>
