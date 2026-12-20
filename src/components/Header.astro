@@ -7,7 +7,7 @@ interface Props { locale?: Locale }
 const { locale = 'es' } = Astro.props;
 const items = navigation[locale];
 const ui = sharedUi[locale];
-const currentPath = Astro.url.pathname;
+const currentPath = Astro.url.pathname.replace(/\/$/,'') || '/';
 const enHref=alternatePath(currentPath,'en');
 const esHref=alternatePath(currentPath,'es');
 const hasPageSwitcher=currentPath.startsWith('/projects/')||currentPath.startsWith('/es/proyectos/')||currentPath.startsWith('/proyectos/')||currentPath.startsWith('/en/projects/');
@@ -54,10 +54,10 @@ const hasPageSwitcher=currentPath.startsWith('/projects/')||currentPath.startsWi
         }
 
         return (
-          <li class:list={{ 'nav-service': 'variant' in item }}>
+          <li class="nav-main-item">
             <a
               href={item.href}
-              aria-current={(currentPath === item.href || (item.href.endsWith('/blog/') && currentPath.startsWith(item.href))) ? 'page' : undefined}
+              aria-current={(currentPath === (item.href.replace(/\/$/,'') || '/') || (item.href.endsWith('/blog/') && currentPath.startsWith(item.href))) ? 'page' : undefined}
             >
               {item.label}
             </a>

@@ -872,3 +872,6 @@ footer .footer-linkedin svg{display:block}
 /* Separate locale controls from primary navigation. */
 @media(min-width:901px){.site-header .primary-navigation>.language-switch{margin-inline-start:clamp(18px,2.4vw,42px);padding-inline-start:18px;border-inline-start:1px solid #4b123b33}}
 @media(max-width:900px){.site-header .primary-navigation>.language-switch{margin-block-start:8px;padding-block-start:8px}}
+
+/* Only the actual current navigation destination is highlighted. */
+.site-header .primary-navigation>.nav-main-item>a{background:transparent;color:var(--color-ink);padding:.5rem 0;text-decoration:none;font-weight:400}.site-header .primary-navigation>.nav-main-item>a[aria-current="page"]{background:transparent;color:var(--color-aubergine);font-weight:700;text-decoration:underline;text-decoration-color:var(--color-accent);text-decoration-thickness:3px;text-underline-offset:6px}.site-header .primary-navigation>.nav-main-item>a:hover{color:var(--color-aubergine);text-decoration:underline;text-decoration-color:var(--color-accent)}
