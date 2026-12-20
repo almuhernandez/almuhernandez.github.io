@@ -1,110 +1,19 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import JourneyMagazine from './JourneyMagazine.astro';
+import JourneyContact from './JourneyContact.astro';
 import type {Locale} from '../content/i18n';
 interface Props {locale:Locale}
 const {locale}=Astro.props;
 const en=locale==='en';
-const homeAbout=en?['My background combines Physics and Statistics with over 15 years of experience in Analytics, Data Science and consulting across sectors and international teams.','I connect business questions with data, analysis and practical solutions that help people make decisions.','I also enjoy sharing what I have learned through training, mentoring and workshops.']:['Mi trayectoria combina formación en Física y Estadística con más de 15 años de experiencia en Analytics, Data Science y consultoría en diferentes sectores y entornos internacionales.','He trabajado conectando preguntas de negocio con datos, análisis y soluciones prácticas para ayudar a tomar decisiones.','También disfruto compartiendo lo aprendido a través de la formación, el mentoring y los talleres.'];
-const t=en?{
-title:'More than data. A way of understanding problems.',eyebrow:'ABOUT ME',intro:'I have spent most of my career between business and analytics.',paragraphs:['For more than 15 years I have worked in analytics and consulting across industries and international teams, helping people understand customers, markets and operations and turn analysis into better decisions.','My background is quantitative, but what interests me most is understanding the problem, structuring it, recognising what data can — and cannot — tell us, and explaining the result clearly.','Teaching Data Analytics has strengthened the way I communicate complex ideas, design practical learning and adapt to different audiences. Today I combine business context, analytics, communication and AI-assisted ways of working.'],
-journey:'The journey so far',stages:[['2010–2017','Building a business perspective through analytics','Nielsen · Direct Line Group · GfK','Market research, consumer behaviour, digital analytics and insurance, working with business teams in Madrid, Bristol and London.'],['2017–2023','Analytics in consulting and business','Kernel Analytics · BCG · TheWhiteam / ECDC · Chiper · IAC','Customer Analytics, forecasting, segmentation, customer lifetime value, optimisation and pricing, collaborating with stakeholders and international teams.'],['2024–present','Communication becomes part of analytics','Adalab · Ironhack','Teaching Data Analytics in Spanish and English: 11 completed cohorts and more than 130 learners, strengthening practical communication, feedback and learning design.']],
-direction:'Bringing the pieces together',directionText:'Business + analytics · strategy and insights · communication · applied AI. I use AI-assisted workflows in research, analysis, prototyping, documentation and learning. Candidata is an independent early-stage education project.',
-education:'Quantitative foundations',degrees:[['MSc Applied Statistics','Birkbeck, University of London','2013–2015'],['Degree in Physics & Atmospheric Science','Universidad Complutense de Madrid','2004–2010']],
-expertise:'What I bring to a project',areas:[['Customer & behaviour analytics','Segmentation · RFM · customer lifetime value · market basket analysis'],['Statistical & predictive analytics','Regression · predictive modelling · acquisition modelling · forecasting'],['Operational analytics','Inventory and route optimisation · demand and sales forecasting'],['Business intelligence','SQL · data modelling · visualisation · dashboards · data validation'],['Consulting & communication','Problem framing · data strategy · stakeholder collaboration · training']],
-tools:'Tools I work with',toolLines:['Analytics & BI: SQL · Power BI · BigQuery · Tableau · Excel','Programming & statistics: Python · R · SAS · SPSS','Data & workflow: Alteryx · MySQL · Git / GitHub · Hive / Hadoop'],cert:'',cta:'Shall we put data to work?',ctaText:'Explore practical examples or get in touch to talk about a project.',cases:'Explore case studies',contact:'Get in touch'
-}:{
-title:'Más que datos. Una forma de entender los problemas.',eyebrow:'SOBRE MÍ',intro:'He desarrollado gran parte de mi trayectoria entre el negocio y la analítica.',paragraphs:['Durante más de 15 años he trabajado en analítica y consultoría, en distintos sectores y entornos internacionales, ayudando a entender clientes, mercados y operaciones y a transformar el análisis en mejores decisiones.','Mi formación es cuantitativa, pero lo que más me interesa es entender el problema, estructurarlo, reconocer qué pueden —y qué no pueden— decirnos los datos y comunicar los resultados con claridad.','La docencia en Data Analytics ha reforzado mi manera de explicar ideas complejas, diseñar aprendizaje práctico y adaptarme a distintos públicos. Hoy combino contexto de negocio, analítica, comunicación y nuevas formas de trabajar con IA.'],
-journey:'Mi trayectoria',stages:[['2010–2017','Construir una visión de negocio desde los datos','Nielsen · Direct Line Group · GfK','Investigación de mercados, comportamiento del consumidor, analítica digital y seguros, trabajando con equipos de negocio en Madrid, Bristol y Londres.'],['2017–2023','Analítica en consultoría y negocio','Kernel Analytics · BCG · TheWhiteam / ECDC · Chiper · IAC','Customer Analytics, previsión, segmentación, valor de vida del cliente, optimización y pricing, en colaboración con clientes y equipos internacionales.'],['2024–actualidad','La comunicación también forma parte del análisis','Adalab · Ironhack','Docencia en Data Analytics en español e inglés: 11 promociones completadas y más de 130 estudiantes, con especial atención a la comunicación, el feedback y el aprendizaje aplicado.']],
-direction:'Unir todas las piezas',directionText:'Negocio + analítica · estrategia e insights · comunicación · IA aplicada. Incorporo herramientas de IA a la investigación, el análisis, los prototipos, la documentación y el aprendizaje. Candidata forma parte de esta etapa como proyecto educativo independiente en fase inicial.',
-education:'Mi base cuantitativa',degrees:[['Máster en Estadística Aplicada','Birkbeck, University of London','2013–2015'],['Licenciatura en Física y Ciencias Atmosféricas','Universidad Complutense de Madrid','2004–2010']],
-expertise:'Qué aporto a los proyectos',areas:[['Analítica de clientes y comportamiento','Segmentación · RFM · customer lifetime value · análisis de cesta'],['Analítica estadística y predictiva','Regresión · modelos predictivos · adquisición de clientes · forecasting'],['Analítica de operaciones','Optimización de inventario y rutas · previsión de demanda y ventas'],['Business intelligence','SQL · modelado · visualización · dashboards · validación de datos'],['Consultoría y comunicación','Definición de problemas · estrategia de datos · colaboración · formación']],
-tools:'Herramientas con las que trabajo',toolLines:['Analítica y BI: SQL · Power BI · BigQuery · Tableau · Excel','Programación y estadística: Python · R · SAS · SPSS','Datos y procesos: Alteryx · MySQL · Git / GitHub · Hive / Hadoop'],cert:'Professional Scrum Product Owner I (PSPO I) · Scrum.org',cta:'¿Ponemos los datos a trabajar?',ctaText:'Explora ejemplos prácticos o escríbeme para hablar de tu proyecto.',cases:'Ver casos de uso',contact:'Escríbeme'
-};
 ---
 <BaseLayout title={en?'About me':'Sobre mí'} locale={locale} alternates={[{locale:'en',href:'/about/'},{locale:'es',href:'/es/sobre-mi/'}]}>
 <div class="story">
-<section class="resource-intro story-title"><h1>{en?'About me':'Sobre mí'}</h1></section>
-<section class="story-hero"><figure class="story-photo"><img src="/images/about.jpeg" alt={en?'Almu Hernández smiling with a cup':'Almu Hernández sonriendo con una taza'} loading="eager" /></figure><div class="story-quote"><span aria-hidden="true">“</span><blockquote>{en?'The key is connecting the business problem to the right analysis and technology.':'Hace falta conectar el problema de negocio con el análisis y la tecnología adecuados.'}</blockquote></div></section>
-<div class="story-section-break" aria-hidden="true"><span>✳</span></div>
-
-<section class="story-section story-journey" aria-label={en?'My journey through data':'Mi viaje por los datos'}><JourneyMagazine locale={locale}/></section>
-<section class="story-direction"><p class="eyebrow">{en?'TODAY':'HOY'}</p><h2>{en?'Connecting data, business and people':'Conectar datos, negocio y personas'}</h2><p>{en?'My work brings together analytical rigour, an understanding of business and the ability to explain complex ideas clearly. I use AI when it adds practical value: to explore, analyse, prototype and communicate better.':'Mi forma de trabajar combina rigor analítico, comprensión del negocio y capacidad para explicar ideas complejas con claridad. Incorporo la IA cuando aporta valor práctico: para investigar, analizar, crear prototipos y comunicar mejor.'}</p></section>
-
-<section class="story-section"><h2>{en?'Specialities':'Especialidades'}</h2><div class="story-areas">{t.areas.map((a,i)=><article><span>0{i+1}</span><div><h3>{a[0]}</h3><p>{a[1]}</p></div></article>)}</div><div class="story-tools-under-expertise"><div class="story-tool-grid">{t.toolLines.flatMap(line=>line.split(': ').slice(1).join(': ').split(' · ')).map(tool=><span class="story-tool-chip">{tool}</span>)}</div></div></section>
-
-<section class="story-cta"><h2>{t.cta}</h2><p>{t.ctaText}</p><div><a href={en?'/consulting/case-studies/':'/es/consultoria/casos-de-uso/'}>{t.cases} ↗</a><a href="mailto:info@almuhernandez.com">{t.contact} ↗</a></div></section>
+<section class="story-hero" aria-label={en?'About me':'Sobre mí'}><figure class="story-photo"><img src="/images/about-debod.webp" alt={en?'Almu Hernández in Madrid (AI-generated illustration)':'Almu Hernández en Madrid (imagen generada con IA)'} loading="eager" /></figure><div class="story-quote"><span aria-hidden="true">“</span><blockquote>{en?'Being an analyst is part of who I am, but not the only part.':'Ser analista es una parte de mí, pero no la única.'}</blockquote></div></section>
+<section class="story-journey" aria-label={en?'My journey':'Mi viaje'}><JourneyMagazine locale={locale}/></section>
+<JourneyContact locale={locale}/>
 </div>
 </BaseLayout>
 <style>
-.story{font-family:'DM Sans',sans-serif;color:#171717;background:#f1e8de;padding:0 clamp(24px,7vw,110px) 80px}.story h1,.story h2,.story h3{font-family:'Playfair Display',Georgia,serif;font-weight:400;letter-spacing:-.04em}.story h1{font-style:italic}.story p{line-height:1.65}.eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;color:#4b123b}.story-hero{display:grid;grid-template-columns:1fr 1fr;gap:clamp(25px,5vw,80px);align-items:center;padding:85px 0 70px}.story h1{font-size:clamp(49px,5.8vw,94px);line-height:1.1;margin:25px 0}.story-lead{font-size:clamp(19px,2vw,27px);max-width:27ch;font-family:'Playfair Display',Georgia,serif}.story-home-copy{font-size:16px;line-height:1.65;margin:13px 0;max-width:58ch}.story-photo{margin:0;min-width:0}.story-photo img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center;display:block}.story-photo figcaption{font-size:12px;margin-top:12px;color:#6e5d67}.story-intro{max-width:850px;padding:20px 0 95px;margin:auto}.story-intro p{font-size:clamp(18px,2vw,24px);line-height:1.65}.story-intro p:first-child{font-family:'Playfair Display',Georgia,serif;font-size:clamp(25px,3vw,38px)}.story-section{padding:80px 0;border-top:1px solid #b9a9af}.story-section h2,.story-direction h2{font-size:clamp(40px,5vw,70px);margin:12px 0 45px}.story-timeline{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.story-stage{border-top:4px solid #4b123b;padding:26px 10px 15px 0;display:grid;grid-template-columns:35px 1fr;gap:10px}.story-index{color:#ad8c26;font-size:24px;font-family:Georgia,serif}.story-stage h3{font-size:clamp(23px,2.4vw,34px);line-height:1.25}.story-period{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#4b123b}.story-org{font-size:13px;font-weight:700}.story-direction{background:#4b123b;color:#f1e8de;padding:clamp(40px,6vw,85px);margin:10px 0 65px}.story-direction .eyebrow{color:#e9c75f}.story-direction p:last-child{font-size:19px;max-width:820px}.story-degrees{display:grid;grid-template-columns:1fr 1fr;gap:24px}.story-degrees article{background:#e9c75f;padding:35px}.story-degrees article:nth-child(2){background:#dfcbd9}.story-degrees h3{font-size:30px}.story-areas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.story-areas article{display:flex;flex-direction:column;gap:14px;border-top:0;padding:28px;min-height:220px;background:#e9c75f;color:#171717}.story-areas article:nth-child(5n+2){background:#4b123b;color:#fff}.story-areas article:nth-child(5n+3){background:#dfcbd9}.story-areas article:nth-child(5n+4){background:#171717;color:#fff}.story-areas article:nth-child(5n+5){background:#e5d5c5}.story-areas article span{color:inherit;opacity:.75;font-size:22px}.story-areas h3{font-size:26px;margin:0 0 8px}.story-areas p{margin:0}.story-toolkit>p:not(.eyebrow){border-top:1px solid #c6b5bc;padding:15px 0;margin:0}.story-toolkit .story-cert{font-size:13px;color:#4b123b}.story-cta{background:#4b123b;color:#fff;padding:clamp(40px,6vw,85px)}.story-cta h2{font-size:clamp(40px,5vw,70px);margin:0}.story-cta p{font-size:19px}.story-cta div{display:flex;flex-wrap:wrap;gap:18px;margin-top:30px}.story-cta a{color:#171717;background:#e9c75f;text-decoration:none;padding:16px 22px;font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase}.story-cta a+ a{color:#fff;background:transparent;border:1px solid #fff}@media(max-width:850px){.story-hero{grid-template-columns:1fr;padding-top:45px}.story-photo{max-width:620px}.story-timeline{grid-template-columns:1fr}.story-areas{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.story-areas{grid-template-columns:1fr}}@media(max-width:550px){.story-degrees{grid-template-columns:1fr}.story{padding-inline:22px}.story-hero h1{font-size:clamp(43px,12vw,64px)}}
-
-/* Two editorial timeline directions to compare in the same page. */
-.story-timeline-showcase{display:grid;gap:35px}
-.story-timeline-variant{background:#4b123b;color:#f1e8de;padding:clamp(25px,4vw,55px);overflow:hidden}
-.story-timeline-variant:nth-child(2){background:#171717}
-.timeline-variant-label{color:#e9c75f;font-size:12px;font-weight:700;letter-spacing:.15em;margin:0 0 28px}
-.story-timeline-horizontal{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.story-timeline-horizontal:before{content:"";position:absolute;top:15px;left:0;right:0;height:3px;background:#e9c75f}
-.story-timeline .story-stage{border:0;padding:0;display:block;position:relative}
-.story-timeline-horizontal .story-stage{padding-top:48px}
-.story-timeline-horizontal .story-stage:before{content:"";position:absolute;top:5px;left:8px;width:20px;height:20px;border:4px solid #e9c75f;background:#4b123b;border-radius:50%;box-sizing:border-box;z-index:1}
-.story-timeline .story-index{display:inline-block;font-size:32px;color:#e9c75f;margin-bottom:12px}
-.story-timeline .story-period{color:#e9c75f}
-.story-timeline .story-stage h3{font-size:clamp(22px,2.1vw,30px);line-height:1.25}
-.story-timeline .story-stage p{color:inherit}
-.story-timeline .story-org{font-weight:700;opacity:.9}
-.story-timeline-vertical{display:flex;flex-direction:column;gap:0;position:relative;margin-left:13px;padding-left:42px}
-.story-timeline-vertical:before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;background:#e9c75f}
-.story-timeline-vertical .story-stage{padding:0 0 35px;max-width:750px}
-.story-timeline-vertical .story-stage:before{content:"";position:absolute;left:-51px;top:7px;width:20px;height:20px;border:4px solid #e9c75f;border-radius:50%;background:#171717;box-sizing:border-box}
-.story-timeline-vertical .story-stage:nth-child(even){margin-left:clamp(0px,7vw,90px)}
-.story-areas{grid-template-columns:repeat(5,minmax(210px,1fr));gap:12px;overflow-x:auto;padding-bottom:15px}
-.story-areas article{min-width:0;padding:24px}
-.story-areas h3{font-size:clamp(20px,1.7vw,26px)}
-@media(max-width:850px){.story-timeline-horizontal{grid-template-columns:repeat(3,minmax(220px,1fr));overflow-x:auto;padding-bottom:15px}.story-timeline-horizontal:before{right:auto;width:750px}.story-areas{grid-template-columns:repeat(5,minmax(220px,1fr))}}
-
-/* Unified editorial layout: same large italic heading as Resources and Case Studies. */
-.story-title{padding:70px 0 35px}
-.story-title h1{font:italic 400 clamp(88px,12vw,190px)/1.08 'Playfair Display',Georgia,serif;letter-spacing:-.055em;margin:12px 0 0;max-width:100%}
-.story-hero{grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,100px);padding:20px 0 90px}
-.story-photo img{aspect-ratio:4/4.5}
-.story-quote{display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
-.story-quote>span{font:italic 150px/0.8 'Playfair Display',Georgia,serif;color:#4b123b}
-.story-quote blockquote{font:italic 400 clamp(30px,3.7vw,60px)/1.22 'Playfair Display',Georgia,serif;letter-spacing:-.045em;color:#4b123b;margin:20px 0}
-.story-section-break{background:#4b123b;height:92px;margin:0 calc(-1 * clamp(24px,7vw,110px));display:flex;align-items:center;justify-content:center;color:#e9c75f;font-size:36px}
-.story-journey{border-top:0;padding-top:95px}
-.story-journey h2{margin-bottom:48px}
-.story-journey .story-timeline-variant{padding:clamp(30px,5vw,75px)}
-.story-timeline-horizontal{gap:clamp(45px,6vw,110px)}
-.story-timeline-horizontal:before{top:15px}
-.story-timeline-horizontal .story-stage{padding-right:6px}
-.story-direction{background:#171717}
-.story-areas article:nth-child(5n+3){background:#f1e8de;color:#171717;border:1px solid #4b123b}
-@media(max-width:850px){.story-title h1{font-size:clamp(70px,13vw,110px)}.story-hero{grid-template-columns:1fr}.story-quote{padding:20px 0}.story-timeline-horizontal{gap:35px;grid-template-columns:repeat(3,minmax(240px,1fr))}}
-
-/* Section-based layout aligned with Resources typography. */
-.story{padding:0;background:#f1e8de}
-.story-title{background:#f1e8de;padding:clamp(75px,9vw,125px) clamp(24px,7vw,110px) 55px}
-.story-title h1{font:normal 400 clamp(58px,7vw,110px)/1.06 'Playfair Display',Georgia,serif;letter-spacing:-.055em;color:#4b123b;margin:12px 0 0}
-.story-hero{background:#f1e8de;margin:0 clamp(24px,7vw,110px) clamp(65px,8vw,110px);padding:30px;gap:clamp(30px,5vw,85px);border:1px solid #d9cbc2}
-.story-photo img{aspect-ratio:4/4;max-height:600px}
-.story-section-break{display:none}
-.story-journey{background:#4b123b;color:#f1e8de;padding:clamp(70px,8vw,120px) clamp(24px,7vw,110px);border:0}
-.story-journey h2{color:#f1e8de}
-.story-journey .story-timeline-variant{padding:0;background:transparent;overflow:visible}
-.story-timeline-horizontal{gap:clamp(45px,6vw,110px)}
-.story-timeline-horizontal .story-stage:before{background:#4b123b}
-.story-direction{background:#171717;color:#f1e8de;padding:clamp(70px,8vw,120px) clamp(24px,7vw,110px);margin:0}
-.story-direction h2{color:#f1e8de}
-.story-section:not(.story-journey):not(.story-toolkit){padding:clamp(70px,8vw,120px) clamp(24px,7vw,110px);background:#f1e8de;border:0}
-.story-toolkit{background:#171717;color:#f1e8de;padding:clamp(70px,8vw,120px) clamp(24px,7vw,110px);border:0}
-.story-toolkit h2{color:#f1e8de}
-.story-tool-grid{display:flex;flex-wrap:wrap;gap:10px;max-width:1100px}
-.story-tool-chip{display:inline-flex;align-items:center;border:1px solid #e9c75f;color:#f1e8de;border-radius:3px;padding:10px 14px;font-size:13px;line-height:1.25;white-space:nowrap}
-.story-cta{padding:clamp(70px,8vw,120px) clamp(24px,7vw,110px)}
-@media(max-width:850px){.story-hero{grid-template-columns:1fr;padding:22px}.story-title h1{font-size:clamp(58px,9vw,90px)}.story-timeline-horizontal{overflow-x:auto;grid-template-columns:repeat(3,minmax(240px,1fr));padding-bottom:20px}.story-timeline-horizontal:before{right:auto;width:850px}}
-.story .resource-intro.story-title{display:block;background:transparent;border:0;margin:0;padding:clamp(75px,9vw,125px) 25px 50px}.story .resource-intro.story-title h1{font:normal 400 clamp(58px,7vw,110px)/1.06 'Playfair Display',Georgia,serif;letter-spacing:-.055em;color:#4b123b;white-space:normal;margin:0 0 30px}.story-tools-under-expertise{margin-top:65px}.story-tools-under-expertise h3{font:normal 400 clamp(27px,3vw,42px)/1.2 'Playfair Display',Georgia,serif;margin:0 0 22px;color:#4b123b}.story-tools-under-expertise .story-tool-grid{display:flex;flex-wrap:wrap;gap:9px;max-width:none}.story-tools-under-expertise .story-tool-chip{background:#171717;color:#f1e8de;border:1px solid #171717;border-radius:3px;padding:8px 12px;font-size:12px}.story .resource-intro.story-title{padding:clamp(75px,9vw,125px) 25px 50px;text-align:center}.story .resource-intro.story-title h1{font:normal 400 clamp(58px,7vw,110px)/1.06 'Playfair Display',Georgia,serif;letter-spacing:-.055em;color:#4b123b;margin:0 auto 30px;text-align:center}.story-tools-under-expertise{margin-top:48px}/* Exact final heading rules copied from ResourcesPage.astro, not the older normal-weight overrides. */
-.story .resource-intro.story-title h1{font:italic 400 clamp(88px,12vw,190px)/1.08 'Playfair Display',Georgia,serif;letter-spacing:-.07em;color:#4b123b;white-space:normal;margin:0 auto 30px;text-align:center}
-@media(max-width:700px){.story .resource-intro.story-title h1{font-size:clamp(67px,14vw,110px)}}
+.story{background:#faf7f3;color:#1b191b;font-family:'DM Sans',sans-serif}.story-hero{display:grid;grid-template-columns:minmax(0,0.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(28px,6vw,95px);padding:clamp(28px,5vw,75px) clamp(24px,8vw,130px)}.story-photo{margin:0;min-width:0}.story-photo img{width:100%;height:auto;max-height:520px;object-fit:contain;display:block}.story-quote span{font:italic 100px/.8 'Playfair Display',Georgia,serif;color:#4b123b}.story-quote blockquote{font:italic 400 clamp(30px,4vw,60px)/1.2 'Playfair Display',Georgia,serif;color:#4b123b;margin:20px 0}.story-journey{padding:0 clamp(24px,8vw,130px) clamp(35px,6vw,85px)}@media(max-width:700px){.story-hero{grid-template-columns:1fr;gap:22px}.story-photo img{max-height:410px}.story-quote span{font-size:65px}.story-journey{padding-inline:20px}}
 </style>
