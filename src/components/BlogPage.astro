@@ -15,7 +15,7 @@ const cards=categories.flatMap((c,i)=>{
  [{category:c.slug,label:c.title[locale],title:mock?.title[locale]??(en?'Article in preparation':'Artículo en preparación'),href:'',date:'',cover:mock?.cover,index:i}];
 });
 ---
-<BaseLayout title="Blog" locale={locale} description={en?'Articles and reflections on learning, data, AI, business and life.':'Artículos y reflexiones sobre aprendizaje, datos, IA, negocio y vida.'} alternates={[{locale:'en',href:'/blog/'},{locale:'es',href:'/es/blog/'}]}>
+<BaseLayout title={selected?`${selected.title[locale]} · Blog`:(en?'Blog · Data, AI and professional learning':'Blog · Datos, IA y aprendizaje profesional')} locale={locale} description={en?'Articles and reflections on learning, data, AI, business and life.':'Artículos y reflexiones sobre aprendizaje, datos, IA, negocio y vida.'} alternates={[{locale:'en',href:'/blog/'},{locale:'es',href:'/es/blog/'}]}>
 <div class="blog-library" data-initial={selected?.slug??'all'}>
 <section class="blog-intro"><p class="blog-eyebrow">{en?'ARTICLES AND REFLECTIONS':'ARTÍCULOS Y REFLEXIONES'}</p><h1>{en?'My Perspective':'Mi Mirada'}</h1><p>{en?'A space to share what I learn, what concerns me and what makes me think.':'Un espacio para compartir lo que aprendo, lo que me inquieta y lo que me invita a pensar.'}</p></section>
 <div class="blog-filters" role="group" aria-label={en?'Filter articles':'Filtrar artículos'}>

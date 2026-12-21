@@ -6,6 +6,6 @@ export const site = {
   email: 'info@almuhernandez.com',
   linkedIn: 'https://www.linkedin.com/in/almuhernandez',
   github: 'https://github.com/almuhernandez',
-  website: 'https://almuhernandez.github.io',
+  website: 'https://almuhernandez.com',
   locale: 'es',
 } as const;

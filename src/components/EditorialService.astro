@@ -68,7 +68,7 @@ const casePhotos=[coverPhotos.customer,coverPhotos.shop,coverPhotos.meeting,cove
 const trainingPhotos=[coverPhotos.notebook,coverPhotos.laptop,localPhoto('/images/service-consulting-scene.webp'),localPhoto('/images/service-training-scene.webp')];
 const talkPhotos=[coverPhotos.auditorium,localPhoto('/images/service-teaching-scene.webp'),coverPhotos.meeting,coverPhotos.book];
 ---
-<BaseLayout title={title} locale={locale} alternates={[{locale:'en',href:paths[kind][0]},{locale:'es',href:paths[kind][1]}]}>
+<BaseLayout title={title} description={kind==='hub'?(en?'Independent data and AI consulting, corporate analytics training, courses, workshops and talks.':'Consultoría independiente de datos e IA, formación de Analytics para empresas, cursos, workshops y charlas.'):intros[idx]} locale={locale} alternates={[{locale:'en',href:paths[kind][0]},{locale:'es',href:paths[kind][1]}]}>
 <div class:list={['service-editorial',kind]}>
 <div class="ed-inner">
 {kind==='hub'?<>
