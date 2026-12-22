@@ -1,0 +1,32 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import ArticleAttribution from '../components/ArticleAttribution.astro';
+import type { Locale } from '../content/i18n';
+interface Props {
+  title: string;
+  description: string;
+  publishedAt: string;
+  locale: Locale;
+  alternates?: Array<{ locale: Locale; href: string }>;
+}
+const { title, description, publishedAt, locale, alternates = [] } = Astro.props;
+const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const en = locale === 'en';
+const date = new Intl.DateTimeFormat(en ? 'en-GB' : 'es-ES', { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(publishedAt + 'T00:00:00Z'));
+---
+<BaseLayout title={title} description={description} locale={locale} alternates={alternates} article={{author:'Almu Hernández',publishedAt}}>
+  <article class="be-water-article">
+    <header>
+      <p class="publication">Be Water</p>
+      <h1>{title}</h1>
+      <p class="byline">Almu Hernández · <time datetime={publishedAt}>{date}</time></p>
+    </header>
+    <slot />
+    <ArticleAttribution title={title} publishedAt={publishedAt} canonicalURL={canonicalURL} locale={locale}/>
+  </article>
+</BaseLayout>
+<style>
+.be-water-article{max-width:780px;margin:0 auto;padding:clamp(24px,5vw,64px) clamp(18px,4vw,36px);line-height:1.7}
+.publication,.byline{color:var(--color-muted)}
+.be-water-article h1{color:var(--color-aubergine)}
+</style>
