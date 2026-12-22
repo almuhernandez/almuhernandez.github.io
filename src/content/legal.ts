@@ -30,7 +30,7 @@ export const legalNotice = {
       title: 'Propiedad intelectual',
       paragraphs: [
         'Salvo que se indique lo contrario, los textos, contenidos y materiales propios publicados en este portfolio pertenecen a su autora. No se autoriza su reproducción, distribución o transformación fuera de los límites permitidos por la normativa aplicable sin autorización previa.',
-        'Las marcas, nombres y contenidos de terceros pertenecen a sus respectivos titulares.',
+        'Los contenidos propios de Be Water se publican con todos los derechos reservados. Puedes compartir el enlace y, si utilizas un artículo como referencia, cita a la autora y enlaza la publicación original. Esta solicitud de atribución no limita los usos permitidos por la legislación aplicable ni implica exclusividad sobre ideas abstractas. Las marcas, nombres y contenidos de terceros pertenecen a sus respectivos titulares.',
       ],
     },
     {
