@@ -8,7 +8,7 @@ const posts=featuredPosts().slice(0,6);
 const items=posts.length?posts.map((p,i)=>({title:p.title[locale],href:p.href[locale],date:p.date,cover:p.cover||blogMockups[i%blogMockups.length].cover})):blogMockups.slice(0,6).map(p=>({title:p.title[locale],href:'',date:'',cover:p.cover}));
 ---
 <section class="latest-posts" aria-labelledby="latest-title">
-  <div class="latest-heading"><div><h2 id="latest-title">Blog</h2><p class="latest-intro">{en?'A space to share what I learn, what concerns me and what makes me think.':'Un espacio para compartir lo que aprendo, lo que me inquieta y lo que me invita a pensar.'}</p></div><a class="latest-link" href={en?'/blog/':'/es/blog/'}>{en?'Explore blog':'Explorar blog'} ↗</a></div>
+  <div class="latest-heading"><div><h2 id="latest-title">Be Water</h2><p class="latest-intro">{en?'A space to share what I learn, what concerns me and what makes me think.':'Un espacio para compartir lo que aprendo, lo que me inquieta y lo que me invita a pensar.'}</p></div><a class="latest-link" href={en?'/blog/':'/es/blog/'}>{en?'Explore Be Water':'Explorar Be Water'} ↗</a></div>
   <div class="latest-track" tabindex="0" aria-label={en?'Featured posts':'Artículos destacados'}>
     {items.map(item=><article class="latest-card"><div class="latest-art"><img src={item.cover} alt="" loading="lazy" decoding="async"/></div><p class="latest-meta">{item.date||(en?'Coming soon':'Próximamente')}</p><h3>{item.href?<a href={item.href}>{item.title}</a>:item.title}</h3></article>)}
   </div>

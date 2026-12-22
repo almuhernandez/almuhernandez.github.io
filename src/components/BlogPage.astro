@@ -7,7 +7,7 @@ const {locale,category}=Astro.props;
 const en=locale==='en';
 const selected=categories.find(c=>c.slug===category);
 const posts=latestPosts();
-const root=en?'/blog/':'/es/blog/';
+const manifesto=[["Me interesa comprender cómo funcionan las cosas. Pero también cuestionar por qué las hacemos de determinada manera.","I’m interested in understanding how things work. But also in questioning why we do them the way we do."],["Me gusta conectar conocimientos que aparentemente no tienen nada que ver, simplificar ideas difíciles y encontrar maneras de aplicarlas a la vida real.","I enjoy connecting seemingly unrelated ideas, making difficult concepts easier to understand and finding ways to apply them in real life."],["Creo que aprender nos permite ampliar nuestras posibilidades, que las herramientas son útiles cuando tenemos criterio para utilizarlas y que no existe un único camino para llegar a un mismo sitio.","I believe learning opens up possibilities, that tools are useful when we have the judgement to use them well, and that there is more than one way to reach the same destination."],["No me interesa seguir todas las tendencias, saber de todo ni llegar a todo. Me interesa entender qué merece mi atención y decidir dónde poner mi energía.","I’m not interested in following every trend, knowing everything or doing it all. I’m interested in understanding what deserves my attention and deciding where to put my energy."],["Escribo para explorar, ordenar mis pensamientos, compartir lo que descubro y conectar con otras personas que también disfrutan cuestionando, aprendiendo y construyendo su propio camino.","I write to explore, organise my thoughts, share what I discover and connect with others who also enjoy questioning, learning and finding their own path."]];
 const cards=categories.flatMap((c,i)=>{
  const published=posts.filter(p=>p.category===c.slug);
  const mock=blogMockups.find(p=>p.category===c.slug);
@@ -15,9 +15,10 @@ const cards=categories.flatMap((c,i)=>{
  [{category:c.slug,label:c.title[locale],title:mock?.title[locale]??(en?'Article in preparation':'Artículo en preparación'),href:'',date:'',cover:mock?.cover,index:i}];
 });
 ---
-<BaseLayout title={selected?`${selected.title[locale]} · Blog`:(en?'Blog · Data, AI and professional learning':'Blog · Datos, IA y aprendizaje profesional')} locale={locale} description={en?'Articles and reflections on learning, data, AI, business and life.':'Artículos y reflexiones sobre aprendizaje, datos, IA, negocio y vida.'} alternates={[{locale:'en',href:'/blog/'},{locale:'es',href:'/es/blog/'}]}>
+<BaseLayout title={selected?`${selected.title[locale]} · Be Water`:(en?'Be Water · Ideas, knowledge and critical thinking':'Be Water · Ideas, conocimiento y pensamiento crítico')} locale={locale} description={en?'Articles and reflections on learning, data, AI, business and life.':'Artículos y reflexiones sobre aprendizaje, datos, IA, negocio y vida.'} alternates={[{locale:'en',href:'/blog/'},{locale:'es',href:'/es/blog/'}]}>
 <div class="blog-library" data-initial={selected?.slug??'all'}>
-<section class="blog-intro"><p class="blog-eyebrow">{en?'ARTICLES AND REFLECTIONS':'ARTÍCULOS Y REFLEXIONES'}</p><h1>{en?'My Perspective':'Mi Mirada'}</h1><p>{en?'A space to share what I learn, what concerns me and what makes me think.':'Un espacio para compartir lo que aprendo, lo que me inquieta y lo que me invita a pensar.'}</p></section>
+<section class="blog-intro"><p class="blog-eyebrow">{en?'A PUBLICATION BY ALMU HERNÁNDEZ':'UNA PUBLICACIÓN DE ALMU HERNÁNDEZ'}</p><h1>Be Water</h1><p class="blog-tagline">{en?'Ideas to understand, question and find your own path.':'Ideas para comprender, cuestionar y elegir tu propio camino.'}</p><span class="blog-rule" aria-hidden="true"></span><p>{en?'Science, technology, learning, thinking and life.':'Ciencia, tecnología, aprendizaje, pensamiento y vida.'}</p></section>
+<section class="blog-manifesto" aria-labelledby="manifesto-title"><div class="manifesto-inner"><p class="manifesto-kicker">✳ {en?'MANIFESTO':'MANIFIESTO'}</p><h2 id="manifesto-title">{en?'Why I write.':'Por qué escribo.'}</h2>{manifesto.map(p=><p>{p[en?1:0]}</p>)}<p class="manifesto-signature">Almu Hernández</p></div></section>
 <div class="blog-filters" role="group" aria-label={en?'Filter articles':'Filtrar artículos'}>
 <button type="button" data-category="all" aria-pressed={!selected}>{en?'All':'Todos'}</button>
 {categories.map(c=><button type="button" data-category={c.slug} aria-pressed={selected?.slug===c.slug}>{c.title[locale]}</button>)}
@@ -48,4 +49,5 @@ document.querySelectorAll<HTMLElement>('.blog-library').forEach(library=>{
 
 .blog-cover{aspect-ratio:3/2}.blog-cover img{display:block}.blog-article h2{text-wrap:pretty}
 
+.blog-tagline{font-family:var(--font-display);font-style:italic;color:var(--color-aubergine)}.blog-rule{display:block;width:50px;height:3px;background:var(--color-accent);margin:18px auto}.blog-manifesto{background:#4b123b;color:#faf7f3;margin:36px auto 38px;max-width:1060px;padding:clamp(28px,5vw,68px)}.manifesto-inner{max-width:720px;margin:auto}.manifesto-kicker{color:#e5bd32;font-size:12px;letter-spacing:.14em;font-weight:700}.blog-manifesto h2{color:#faf7f3;font:400 clamp(32px,4vw,48px)/1.15 var(--font-display);margin:12px 0 24px}.blog-manifesto p{line-height:1.75;margin:0 0 16px}.blog-manifesto .manifesto-signature{color:#e5bd32;font-family:var(--font-display);font-style:italic;margin:24px 0 0}
 </style>
