@@ -72,7 +72,7 @@ const talkPhotos=[coverPhotos.auditorium,localPhoto('/images/service-teaching-sc
 <div class:list={['service-editorial',kind]}>
 <div class="ed-inner">
 {kind==='hub'?<>
-<header class="ed-mast"><h1>{title}</h1></header>
+<header class="ed-mast"><h1>{title}</h1><p>{en?'I work with companies, teams and learning organisations to help them understand their data, put knowledge into practice and make better decisions. Three ways to collaborate, with a shared approach: making difficult things easy.':'Trabajo con empresas, equipos y organizaciones formativas para ayudarles a comprender sus datos, aplicar conocimientos y tomar mejores decisiones. Tres formas de colaborar, con una misma filosofía: hacer fácil lo difícil.'}</p></header>
 <div class="ed-hub">{keys.map((key,i)=><article><a href={routes[key]}><img src={images[i]} alt="" loading="lazy"/><div class="hub-service-copy"><p class="ed-kicker">{i===2?(en?'Schools, universities & organisations':'Escuelas, universidades y organizaciones'):(en?'Companies & organisations':'Empresas y organizaciones')}</p><h2>{names[i]}</h2><p>{intros[i]}</p><span class="ed-link">{en?'Explore service':'Descubrir servicio'} ↗</span></div></a></article>)}</div>
 </>:<>
 <header class="ed-mast"><p class="ed-kicker">{names[idx]}</p><h1>{headlines[idx]}</h1><p>{intros[idx]}</p></header>
@@ -147,4 +147,12 @@ document.querySelectorAll<HTMLImageElement>('.mag-cover img[data-fallback]').for
 
 /* Three equal photographic editorial service blocks. */
 .hub .ed-mast{border:0;padding:0;margin:0 0 28px}.hub .ed-mast h1{margin:0}.hub .ed-hub{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;align-items:stretch}.hub .ed-hub article{border:0;padding:0;min-width:0;background:#f1e8de}.hub .ed-hub article>a{display:flex;flex-direction:column;gap:0;align-items:stretch;height:100%}.hub .ed-hub img{aspect-ratio:4/3;width:100%;height:auto;max-height:none;object-fit:cover}.hub .hub-service-copy{padding:clamp(18px,2.4vw,30px);display:flex;flex-direction:column;flex:1;align-items:flex-start}.hub .hub-service-copy .ed-kicker{font-size:11px;line-height:1.55;letter-spacing:.11em;margin:0 0 12px}.hub .ed-hub h2{font:400 clamp(27px,2.7vw,39px)/1.08 'Playfair Display',Georgia,serif;color:#4b123b;margin:0 0 14px;letter-spacing:-.025em}.hub .hub-service-copy>p:not(.ed-kicker){font-size:15px;line-height:1.6;color:#62575f;margin:0 0 24px}.hub .ed-link{margin-top:auto;display:inline-block;text-decoration:none;border-bottom:1px solid #e5bd32;padding-bottom:4px}.hub .ed-hub a:focus-visible{outline:3px solid #4b123b;outline-offset:4px}.hub .ed-hub a:hover .ed-link{border-color:#4b123b}@media(max-width:850px){.hub .ed-hub{grid-template-columns:1fr;gap:20px}.hub .ed-hub article>a{display:grid;grid-template-columns:minmax(0,38%) minmax(0,1fr)}.hub .ed-hub img{height:100%;aspect-ratio:auto}.hub .ed-hub h2{font-size:30px}}@media(max-width:550px){.hub .ed-hub article>a{display:flex}.hub .ed-hub img{height:auto;aspect-ratio:4/3}.hub .ed-mast{margin-bottom:20px}}
+
+/* Solutions hub: the exact same service-card palette as the home page. */
+.hub .ed-mast{text-align:center;margin-bottom:32px}
+.hub .ed-mast h1{font-size:clamp(52px,7vw,100px);line-height:1.1;margin:0 0 16px}
+.hub .ed-mast>p:last-child{max-width:78ch;margin:0 auto;font-size:clamp(16px,1.3vw,19px);line-height:1.55;text-wrap:pretty}
+.hub .ed-hub article:nth-child(1){background:#f1e8de}
+.hub .ed-hub article:nth-child(2){background:#eee3e9}
+.hub .ed-hub article:nth-child(3){background:#f5edce}
 </style>
