@@ -22,7 +22,6 @@ const cards=categories.flatMap((c,i)=>{
 <section class="blog-intro" aria-labelledby="be-water-title">
   <div class="be-water-inner">
     <div class="be-water-copy">
-      <p class="blog-eyebrow">{en?'A PUBLICATION BY ALMU HERNÁNDEZ':'UNA PUBLICACIÓN DE ALMU HERNÁNDEZ'}</p>
       <h1 id="be-water-title">Be Water</h1>
       <span class="blog-rule" aria-hidden="true"></span>
       <p class="blog-tagline">{en?'Ideas to understand the world, think critically and flow with change.':'Ideas para comprender el mundo, pensar con criterio y fluir con el cambio.'}</p>
@@ -35,11 +34,11 @@ const cards=categories.flatMap((c,i)=>{
     <div class="be-water-art"><img class="be-water-wave" src="/images/be-water-wave.webp" alt="" width="1100" height="732" fetchpriority="high"/></div>
   </div>
 </section>
-<div class="blog-filters" role="group" aria-label={en?'Filter articles':'Filtrar artículos'}>
-<button type="button" data-category="all" aria-pressed={!selected}>{en?'All':'Todos'}</button>
+<div class="blog-filters" role="group" aria-label={en?'Filter ideas':'Filtrar ideas'}>
+<button type="button" data-category="all" aria-pressed={!selected}>{en?'All ideas':'Todas las ideas'}</button>
 {categories.map(c=><button type="button" data-category={c.slug} aria-pressed={selected?.slug===c.slug}>{c.title[locale]}</button>)}
 </div>
-<section class="blog-articles" aria-label={en?'Articles':'Artículos'}>
+<section class="blog-articles" aria-label={en?'Ideas':'Ideas'}>
 {cards.map(card=><article class="blog-article" data-article-category={card.category} hidden={!!selected&&card.category!==selected.slug}>
 <div class:list={["blog-cover","cover-"+card.index]}>{card.cover?<img src={card.cover} alt="" loading="lazy"/>:<div class="cover-placeholder"><span>ALMU HERNÁNDEZ</span><strong>{card.label}</strong><i></i><small>{en?'Editorial cover in preparation':'Portada editorial en preparación'}</small></div>}</div>
 <p class="blog-meta">{card.label} · {card.date||(en?'Coming soon':'Próximamente')}</p><h2>{card.href?<a href={card.href}>{card.title}</a>:card.title}</h2>
@@ -65,18 +64,22 @@ document.querySelectorAll<HTMLElement>('.blog-library').forEach(library=>{
 .blog-cover{aspect-ratio:3/2}.blog-cover img{display:block}.blog-article h2{text-wrap:pretty}
 .blog-library{--blog-gutter:clamp(18px,5vw,75px);padding-top:0;padding-inline:var(--blog-gutter)}
 /* One continuous black editorial introduction. */
-.blog-intro{background:#030102;color:#faf7f3;margin:0 calc(-1 * var(--blog-gutter)) 28px;padding:clamp(24px,2.5vw,36px) clamp(20px,3vw,48px);text-align:left}
+.blog-intro{background:#030102;color:#faf7f3;margin:0 calc(-1 * var(--blog-gutter)) 28px;padding:clamp(24px,2.5vw,36px) clamp(24px,6vw,96px);text-align:left}
 .be-water-inner{max-width:none;margin:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,28%);gap:clamp(16px,2vw,32px);align-items:center}
 .be-water-copy{min-width:0}
 .blog-intro .blog-eyebrow{color:#faf7f3;font-size:clamp(10px,1vw,13px);font-weight:700;letter-spacing:.14em;margin:0 0 12px}
 .blog-intro h1{color:#faf7f3;font-style:normal;font-weight:400;font-size:clamp(52px,6.2vw,90px);line-height:1.04;letter-spacing:-.045em;margin:0}
 .blog-rule{display:block;margin:12px 0;background:#e5bd32;width:clamp(46px,8vw,100px);height:4px}
-.blog-intro .blog-tagline{font-family:var(--font-display);font-style:italic;color:#faf7f3;font-size:clamp(18px,1.65vw,24px);line-height:1.45;max-width:none;margin:0 0 18px}
+.blog-intro .blog-tagline{font-family:var(--font-display);font-style:italic;color:#c88cb8;font-size:clamp(18px,1.65vw,24px);line-height:1.45;max-width:none;margin:0 0 18px}
 .manifesto-copy{max-width:none}
 .manifesto-copy h2{color:#e5bd32;font:400 clamp(22px,2.1vw,30px)/1.2 var(--font-display);margin:0 0 10px}
 .blog-intro .manifesto-copy p{font-size:clamp(14px,1.18vw,17px);line-height:1.5;margin:0 0 8px}
 .blog-intro .manifesto-copy .manifesto-signature{color:#e5bd32;font-family:var(--font-display);font-style:italic;margin:12px 0 0}
 .be-water-art{min-width:0;width:100%;max-width:430px;justify-self:end}
 .be-water-wave{display:block;width:100%;height:auto;object-fit:contain}
-@media(max-width:850px){.be-water-inner{grid-template-columns:1fr;gap:12px}.be-water-copy{display:contents}.blog-intro .blog-eyebrow{margin-bottom:0}.blog-rule{margin:0}.blog-intro .blog-tagline{margin:0}.be-water-art{grid-row:5;max-width:320px;justify-self:end;width:100%}.manifesto-copy{grid-row:6}.be-water-wave{mask-image:none}.blog-intro h1{font-size:clamp(54px,12vw,92px)}}
+@media(max-width:850px){.be-water-inner{grid-template-columns:1fr;gap:12px}.be-water-copy{display:contents}.blog-intro .blog-eyebrow{margin-bottom:0}.blog-rule{margin:0}.blog-intro .blog-tagline{margin:0}.be-water-art{grid-row:4;max-width:320px;justify-self:end;width:100%}.manifesto-copy{grid-row:5}.be-water-wave{mask-image:none}.blog-intro h1{font-size:clamp(54px,12vw,92px)}}
+/* Subtle movement of the original artwork, no crop or new image asset. */
+.be-water-wave{transform-origin:70% 65%;animation:water-drift 4.8s ease-in-out 1}
+@keyframes water-drift{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-1.3deg)}}
+@media(prefers-reduced-motion:reduce){.be-water-wave{animation:none}}
 </style>
