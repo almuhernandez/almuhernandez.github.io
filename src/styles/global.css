@@ -875,3 +875,6 @@ footer .footer-linkedin svg{display:block}
 
 /* Only the actual current navigation destination is highlighted. */
 .site-header .primary-navigation>.nav-main-item>a{background:transparent;color:var(--color-ink);padding:.5rem 0;text-decoration:none;font-weight:400}.site-header .primary-navigation>.nav-main-item>a[aria-current="page"]{background:transparent;color:var(--color-aubergine);font-weight:700;text-decoration:underline;text-decoration-color:var(--color-accent);text-decoration-thickness:3px;text-underline-offset:6px}.site-header .primary-navigation>.nav-main-item>a:hover{color:var(--color-aubergine);text-decoration:underline;text-decoration-color:var(--color-accent)}
+
+/* Be Water: full-width introduction and contact, with an inset article grid. */
+main:has(> .blog-library){width:100%;max-width:none;padding:0;margin-inline:0}
