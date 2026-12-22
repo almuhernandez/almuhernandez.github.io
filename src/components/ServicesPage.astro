@@ -1,4 +1,5 @@
 ---
+import { conversation } from '../content/conversation';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { servicesContent } from '../content/localized';
 import type { Locale } from '../content/i18n';
@@ -85,8 +86,9 @@ const localHref=(href:string)=>locale==='es'?({'/docencia/':'/es/docencia/','/pr
 
   <section class="services-cta" aria-labelledby="services-cta-title">
     <div>
-      <h2 id="services-cta-title">{servicesPage.contact.title}</h2>
-      <p>{servicesPage.contact.text}</p>
+      <h2 id="services-cta-title">{conversation[locale].title}</h2>
+      <p>{conversation[locale].opening}</p>
+      <p>{conversation[locale].invitation}</p>
     </div>
     <a class="text-link text-link--accent" href={localHref(servicesPage.contact.link.href)}>
       {servicesPage.contact.link.label}

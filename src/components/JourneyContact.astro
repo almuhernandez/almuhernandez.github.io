@@ -1,9 +1,10 @@
 ---
+import { conversation } from '../content/conversation';
 interface Props {locale:'es'|'en'}
 const {locale}=Astro.props;
-const t=locale==='en'?{contactLabel:'Contact',contactTitle:"Let's talk?",contactBody:'Have a challenge involving data, AI or business? Looking for a collaboration, workshop or talk? I would love to hear from you.',email:'Email me'}:{contactLabel:'Contacto',contactTitle:'¿Hablamos?',contactBody:'Si tienes un reto relacionado con datos, IA o negocio, o buscas una colaboración, formación o charla, estaré encantada de escucharte.',email:'Escríbeme'};
+const t=locale==='en'?{contactLabel:'Contact',contactTitle:conversation.en.title,email:'Email me'}:{contactLabel:'Contacto',contactTitle:conversation.es.title,email:'Escríbeme'};
 ---
-<section id="hablemos" class="almu-contact"><div><p class="almu-eyebrow">{t.contactLabel}</p><h2>{t.contactTitle}</h2></div><div><p>{t.contactBody}</p><div class="almu-actions"><a class="almu-btn" href="mailto:info@almuhernandez.com">{t.email} ↗</a></div></div></section>
+<section id="hablemos" class="almu-contact"><div><p class="almu-eyebrow">{t.contactLabel}</p><h2>{t.contactTitle}</h2></div><div><p>{conversation[locale].opening}</p><p>{conversation[locale].invitation}</p><div class="almu-actions"><a class="almu-btn" href="mailto:info@almuhernandez.com">{t.email} ↗</a></div></div></section>
 <style>
 .almu-contact{display:grid;grid-template-columns:1fr 1fr;gap:65px;background:#f1e8de;padding:clamp(80px,10vw,160px) clamp(30px,8vw,130px);color:#1b191b}.almu-contact h2{font:400 clamp(45px,5.2vw,90px)/1.08 'Playfair Display',Georgia,serif;letter-spacing:-.04em;margin:0;color:#1b191b}.almu-eyebrow{font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}.almu-contact p:not(.almu-eyebrow){font-size:19px;line-height:1.7}.almu-btn{display:inline-block;background:#4b123b;color:white;text-decoration:none;padding:15px 25px;text-transform:uppercase;font-size:12px;font-weight:700;letter-spacing:.1em;transition:background .2s,color .2s}.almu-btn:hover{background:#e5bd32;color:#242124}@media(max-width:850px){.almu-contact{grid-template-columns:1fr;gap:24px;padding:75px 25px}.almu-contact h2{font-size:50px}}
 </style>
