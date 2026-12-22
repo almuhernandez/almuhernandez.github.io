@@ -18,8 +18,22 @@ const cards=categories.flatMap((c,i)=>{
 ---
 <BaseLayout title={selected?`${selected.title[locale]} · Be Water`:(en?'Be Water · Ideas, knowledge and critical thinking':'Be Water · Ideas, conocimiento y pensamiento crítico')} locale={locale} description={en?'Articles and reflections on learning, data, AI, business and life.':'Artículos y reflexiones sobre aprendizaje, datos, IA, negocio y vida.'} alternates={[{locale:'en',href:'/blog/'},{locale:'es',href:'/es/blog/'}]}>
 <div class="blog-library" data-initial={selected?.slug??'all'}>
-<section class="blog-intro" aria-labelledby="be-water-title"><div class="be-water-masthead"><img class="be-water-wave" src="/images/be-water-wave.webp" alt="" width="1100" height="732" fetchpriority="high"/><div class="be-water-heading"><p class="blog-eyebrow">{en?'A PUBLICATION BY ALMU HERNÁNDEZ':'UNA PUBLICACIÓN DE ALMU HERNÁNDEZ'}</p><h1 id="be-water-title">Be Water</h1><span class="blog-rule" aria-hidden="true"></span></div></div><p class="blog-tagline">{en?'Ideas to understand the world, think critically and flow with change.':'Ideas para comprender el mundo, pensar con criterio y fluir con el cambio.'}</p></section>
-<section class="blog-manifesto" aria-labelledby="manifesto-title"><div class="manifesto-inner"><span class="manifesto-mark" aria-hidden="true">✳</span><div class="manifesto-copy"><p class="manifesto-kicker">{en?'MANIFESTO':'MANIFIESTO'}</p><h2 id="manifesto-title">{en?'Why I write.':'Por qué escribo.'}</h2>{manifesto.map(p=><p>{p[en?1:0]}</p>)}<p class="manifesto-signature">Almu Hernández</p></div></div></section>
+<section class="blog-intro" aria-labelledby="be-water-title">
+  <div class="be-water-inner">
+    <div class="be-water-copy">
+      <p class="blog-eyebrow">{en?'A PUBLICATION BY ALMU HERNÁNDEZ':'UNA PUBLICACIÓN DE ALMU HERNÁNDEZ'}</p>
+      <h1 id="be-water-title">Be Water</h1>
+      <span class="blog-rule" aria-hidden="true"></span>
+      <p class="blog-tagline">{en?'Ideas to understand the world, think critically and flow with change.':'Ideas para comprender el mundo, pensar con criterio y fluir con el cambio.'}</p>
+      <div class="manifesto-copy">
+        <h2>{en?'Why I write.':'Por qué escribo.'}</h2>
+        {manifesto.map(p=><p>{p[en?1:0]}</p>)}
+        <p class="manifesto-signature">Almu Hernández</p>
+      </div>
+    </div>
+    <div class="be-water-art"><img class="be-water-wave" src="/images/be-water-wave.webp" alt="" width="1100" height="732" fetchpriority="high"/></div>
+  </div>
+</section>
 <div class="blog-filters" role="group" aria-label={en?'Filter articles':'Filtrar artículos'}>
 <button type="button" data-category="all" aria-pressed={!selected}>{en?'All':'Todos'}</button>
 {categories.map(c=><button type="button" data-category={c.slug} aria-pressed={selected?.slug===c.slug}>{c.title[locale]}</button>)}
@@ -46,35 +60,21 @@ document.querySelectorAll<HTMLElement>('.blog-library').forEach(library=>{
 <style>
 .blog-library{background:var(--color-paper);color:var(--color-ink);padding:clamp(25px,4vw,60px) clamp(18px,5vw,75px) 65px}.blog-intro{text-align:center;margin:0 auto 30px}.blog-intro h1{max-width:none;color:var(--color-aubergine);font-size:clamp(52px,7vw,100px);font-style:italic;line-height:1.1;margin-bottom:16px}.blog-intro p{margin:0;font-size:clamp(16px,1.3vw,19px)}.blog-filters{display:flex;flex-wrap:nowrap;overflow-x:auto;gap:8px;justify-content:safe center;padding:8px 0 15px;margin:0 auto 25px;max-width:1300px}.blog-filters button{flex:none;white-space:nowrap;border:1px solid var(--color-line);background:transparent;color:var(--color-ink);padding:10px 14px;font:600 13px var(--font-sans);cursor:pointer}.blog-filters button[aria-pressed=true]{background:var(--color-aubergine);color:var(--color-paper);border-color:var(--color-aubergine)}.blog-articles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px 24px;max-width:1060px;margin:auto}.blog-article[hidden]{display:none}.blog-cover{aspect-ratio:4/3;overflow:hidden;background:var(--color-aubergine);color:var(--color-paper);position:relative}.blog-cover img{width:100%;height:100%;object-fit:cover}.cover-placeholder{height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(15px,2vw,28px);position:relative}.cover-placeholder span{font-size:10px;letter-spacing:.13em;font-weight:700}.cover-placeholder strong{font:400 clamp(22px,3vw,42px)/1.08 var(--font-display);letter-spacing:-.035em;max-width:100%}.cover-placeholder i{width:42px;height:4px;background:var(--color-accent)}.cover-placeholder small{font-size:11px;opacity:.85}.cover-1,.cover-4{background:var(--color-paper);color:var(--color-aubergine);border:1px solid var(--color-line)}.cover-2,.cover-5{background:var(--color-accent);color:var(--color-ink)}.cover-2 i,.cover-5 i{background:var(--color-aubergine)}.cover-3{background:var(--color-ink)}.blog-meta{font-size:11px;color:var(--color-muted);margin:14px 0 7px}.blog-article h2{font:400 clamp(20px,2vw,27px)/1.2 var(--font-display);color:var(--color-aubergine);margin:0}.blog-article h2 a{color:inherit}@media(max-width:750px){.blog-articles{grid-template-columns:repeat(2,minmax(0,1fr))}.blog-filters{justify-content:flex-start}}@media(max-width:450px){.blog-articles{grid-template-columns:1fr}}
 
-.blog-intro .blog-eyebrow{font-size:13px;font-weight:700;letter-spacing:.14em;color:var(--color-aubergine);margin:0 0 12px}
-
 .blog-cover{aspect-ratio:3/2}.blog-cover img{display:block}.blog-article h2{text-wrap:pretty}
-
-.blog-tagline{font-family:var(--font-display);font-style:italic;color:var(--color-aubergine)}.blog-rule{display:block;width:50px;height:3px;background:var(--color-accent);margin:18px auto}.blog-manifesto{background:#4b123b;color:#faf7f3;margin:36px auto 38px;max-width:1060px;padding:clamp(28px,5vw,68px)}.manifesto-inner{max-width:720px;margin:auto}.manifesto-kicker{color:#e5bd32;font-size:12px;letter-spacing:.14em;font-weight:700}.blog-manifesto h2{color:#faf7f3;font:400 clamp(32px,4vw,48px)/1.15 var(--font-display);margin:12px 0 24px}.blog-manifesto p{line-height:1.75;margin:0 0 16px}.blog-manifesto .manifesto-signature{color:#e5bd32;font-family:var(--font-display);font-style:italic;margin:24px 0 0}
-
-/* Edge-to-edge editorial band, with the same star-and-copy rhythm as the home statement. */
-.blog-library{--blog-gutter:clamp(18px,5vw,75px);padding-inline:var(--blog-gutter)}
-.blog-intro{margin-bottom:26px}
-.blog-intro .blog-tagline{max-width:76ch;margin-inline:auto;line-height:1.55;text-wrap:balance}
-.blog-manifesto{max-width:none;margin:30px calc(-1 * var(--blog-gutter)) 28px;padding:clamp(26px,3vw,44px) var(--blog-gutter)}
-.manifesto-inner{display:grid;grid-template-columns:clamp(65px,10vw,130px) minmax(0,1fr);gap:clamp(18px,3vw,42px);max-width:1280px;align-items:start}
-.manifesto-mark{display:block;color:#e5bd32;font-size:clamp(60px,9vw,115px);line-height:1;text-align:left}
-.manifesto-copy{min-width:0}
-.blog-manifesto h2{margin:8px 0 16px;font-size:clamp(29px,3.3vw,44px)}
-.blog-manifesto p{font-size:clamp(15px,1.25vw,18px);line-height:1.55;margin:0 0 10px}
-.blog-manifesto .manifesto-kicker{font-size:12px}
-.blog-manifesto .manifesto-signature{margin:14px 0 0}
-@media(max-width:600px){.manifesto-inner{grid-template-columns:34px minmax(0,1fr);gap:12px}.manifesto-mark{font-size:38px}.blog-manifesto h2{font-size:28px}.blog-manifesto p{font-size:15px}}
-
-/* Be Water: shared visual identity with the LinkedIn newsletter. The wave is the original approved artwork. */
-.blog-library{padding-top:0}
-.blog-intro{margin:0 calc(-1 * var(--blog-gutter)) 0}
-.be-water-masthead{position:relative;isolation:isolate;overflow:hidden;background:#030102;min-height:clamp(210px,25vw,360px);display:flex;align-items:center;padding:clamp(26px,4vw,60px) var(--blog-gutter)}
-.be-water-wave{position:absolute;z-index:-1;right:0;bottom:0;width:clamp(350px,60%,1000px);height:100%;object-fit:contain;object-position:right bottom;mask-image:linear-gradient(to right,transparent 0%,black 22%);pointer-events:none}
-.be-water-heading{position:relative;width:min(100%,1280px);margin:auto;text-align:left}
-.blog-intro .blog-eyebrow{color:#faf7f3;font-size:clamp(10px,1vw,13px);letter-spacing:.14em;margin-bottom:12px}
-.blog-intro h1{color:#faf7f3;font-style:normal;font-weight:400;font-size:clamp(56px,8.5vw,120px);line-height:1.04;letter-spacing:-.045em;margin:0}
-.blog-rule{margin:19px 0 0;background:#e5bd32;width:clamp(46px,8vw,100px);height:4px}
-.blog-intro .blog-tagline{max-width:76ch;padding:23px var(--blog-gutter) 0;color:#4b123b;font-size:clamp(17px,1.5vw,22px);line-height:1.5}
-@media(max-width:600px){.be-water-masthead{min-height:255px;align-items:flex-start;padding-top:28px}.be-water-wave{width:100%;height:68%;mask-image:none;opacity:.92}.blog-intro h1{font-size:clamp(50px,12vw,76px)}.blog-rule{margin-top:12px}.blog-intro .blog-tagline{padding-top:20px}}
+.blog-library{--blog-gutter:clamp(18px,5vw,75px);padding-top:0;padding-inline:var(--blog-gutter)}
+/* One continuous black editorial introduction. */
+.blog-intro{background:#030102;color:#faf7f3;margin:0 calc(-1 * var(--blog-gutter)) 28px;padding:clamp(32px,4vw,60px) var(--blog-gutter);text-align:left}
+.be-water-inner{max-width:1280px;margin:auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(12px,3vw,44px);align-items:center}
+.be-water-copy{min-width:0}
+.blog-intro .blog-eyebrow{color:#faf7f3;font-size:clamp(10px,1vw,13px);font-weight:700;letter-spacing:.14em;margin:0 0 12px}
+.blog-intro h1{color:#faf7f3;font-style:normal;font-weight:400;font-size:clamp(56px,8vw,112px);line-height:1.04;letter-spacing:-.045em;margin:0}
+.blog-rule{display:block;margin:18px 0;background:#e5bd32;width:clamp(46px,8vw,100px);height:4px}
+.blog-intro .blog-tagline{font-family:var(--font-display);font-style:italic;color:#faf7f3;font-size:clamp(18px,1.65vw,24px);line-height:1.45;max-width:44ch;margin:0 0 26px}
+.manifesto-copy{max-width:70ch}
+.manifesto-copy h2{color:#e5bd32;font:400 clamp(22px,2.1vw,30px)/1.2 var(--font-display);margin:0 0 14px}
+.blog-intro .manifesto-copy p{font-size:clamp(14px,1.18vw,17px);line-height:1.6;margin:0 0 11px}
+.blog-intro .manifesto-copy .manifesto-signature{color:#e5bd32;font-family:var(--font-display);font-style:italic;margin:18px 0 0}
+.be-water-art{min-width:0}
+.be-water-wave{display:block;width:100%;height:auto;object-fit:contain;mask-image:linear-gradient(to right,transparent 0%,black 12%)}
+@media(max-width:850px){.be-water-inner{grid-template-columns:1fr;gap:12px}.be-water-copy{display:contents}.blog-intro .blog-eyebrow{margin-bottom:0}.blog-rule{margin:0}.blog-intro .blog-tagline{margin:0}.be-water-art{grid-row:5;max-width:560px;justify-self:center;width:100%}.manifesto-copy{grid-row:6}.be-water-wave{mask-image:none}.blog-intro h1{font-size:clamp(54px,12vw,92px)}}
 </style>
