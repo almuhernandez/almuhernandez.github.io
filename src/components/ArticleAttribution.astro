@@ -1,0 +1,49 @@
+---
+interface Props {
+  title: string;
+  publishedAt: string;
+  canonicalURL: URL;
+  locale: 'es' | 'en';
+}
+const { title, publishedAt, canonicalURL, locale } = Astro.props;
+const en = locale === 'en';
+const year = publishedAt.slice(0, 4);
+if (!/^\d{4}-\d{2}-\d{2}$/.test(publishedAt) || !Number.isFinite(Date.parse(publishedAt))) {
+  throw new Error('Article publication date must be YYYY-MM-DD');
+}
+const citation = `Hernández, A. (${year}). ${title}. Be Water. ${canonicalURL.href}`;
+---
+<section class="article-attribution" aria-label={en ? 'Authorship and citation' : 'Autoría y citación'}>
+  <h2>{en ? 'How to cite this article' : 'Cómo citar este artículo'}</h2>
+  <p class="citation" data-citation>{citation}</p>
+  <button type="button" class="copy-citation" data-copy hidden>{en ? 'Copy citation' : 'Copiar cita'}</button>
+  <span class="copy-status" role="status" data-status data-success={en ? 'Citation copied.' : 'Referencia copiada.'} data-error={en ? 'Select and copy the citation manually.' : 'Selecciona y copia la referencia manualmente.'}></span>
+  <p class="rights"><strong>© {year} Almu Hernández | Be Water.</strong> {en ? 'All rights reserved.' : 'Todos los derechos reservados.'}</p>
+  <p>{en ? 'You may share the link. If you use this article as a reference, please credit the author and link to the original publication. Reuse of protected content requires permission where legally applicable, subject to statutory exceptions.' : 'Puedes compartir el enlace. Si utilizas este artículo como referencia, cita a la autora y enlaza la publicación original. La reutilización de contenidos protegidos requiere autorización cuando legalmente corresponda, sin perjuicio de las excepciones legales.'}</p>
+</section>
+<script>
+  document.querySelectorAll<HTMLElement>('.article-attribution').forEach(section => {
+    const button = section.querySelector<HTMLButtonElement>('[data-copy]');
+    const citation = section.querySelector<HTMLElement>('[data-citation]');
+    const status = section.querySelector<HTMLElement>('[data-status]');
+    if (!button || !citation || !status || !navigator.clipboard?.writeText) return;
+    button.hidden = false;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(citation.textContent?.trim() ?? '');
+        status.textContent = status.dataset.success ?? '';
+      } catch {
+        status.textContent = status.dataset.error ?? '';
+      }
+    });
+  });
+</script>
+<style>
+.article-attribution{margin-block:2.5rem;padding-block:1.5rem;border-top:1px solid var(--color-line);color:var(--color-ink);font-family:var(--font-sans);font-size:.95rem;line-height:1.65}
+.article-attribution h2{color:var(--color-aubergine);font-family:var(--font-display);font-size:1.5rem;margin:0 0 .75rem}
+.citation{overflow-wrap:anywhere}
+.copy-citation{background:transparent;color:var(--color-aubergine);border:1px solid currentColor;padding:.45rem .8rem;font:inherit;cursor:pointer}
+.copy-citation[hidden]{display:none}
+.copy-status{display:block;font-size:.85rem}
+.rights{margin-top:1.4rem}
+</style>
