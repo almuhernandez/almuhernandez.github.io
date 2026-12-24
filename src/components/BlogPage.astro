@@ -11,9 +11,9 @@ const manifesto=[["Me interesa comprender cómo funcionan las cosas. Pero tambi�
 const cards=categories.flatMap((c,i)=>{
  const published=posts.filter(p=>p.category===c.slug);
  const mocks=blogMockups.filter(p=>p.category===c.slug);
- return published.length?published.map(p=>({category:c.slug,label:c.title[locale],title:p.title[locale],href:p.href[locale],date:p.date,cover:p.cover,index:i})):
- mocks.length?mocks.map(mock=>({category:c.slug,label:c.title[locale],title:mock.title[locale],href:'',date:'',cover:mock.cover,index:i})):
- [{category:c.slug,label:c.title[locale],title:en?'Article in preparation':'Artículo en preparación',href:'',date:'',cover:undefined,index:i}];
+ return published.length?published.map(p=>({category:c.slug,label:c.title[locale],title:p.title[locale],subtitle:p.subtitle?.[locale]??p.subtitle?.es,href:p.href[locale],date:p.date,cover:p.cover,index:i})):
+ mocks.length?mocks.map(mock=>({category:c.slug,label:c.title[locale],title:mock.title[locale],subtitle:undefined,href:'',date:'',cover:mock.cover,index:i})):
+ [{category:c.slug,label:c.title[locale],title:en?'Article in preparation':'Artículo en preparación',subtitle:undefined,href:'',date:'',cover:undefined,index:i}];
 });
 ---
 <BaseLayout title={selected?`${selected.title[locale]} · Be Water`:(en?'Be Water · Ideas, knowledge and critical thinking':'Be Water · Ideas, conocimiento y pensamiento crítico')} locale={locale} description={en?'Articles and reflections on learning, data, AI, business and life.':'Artículos y reflexiones sobre aprendizaje, datos, IA, negocio y vida.'} alternates={[{locale:'en',href:'/blog/'},{locale:'es',href:'/es/blog/'}]}>
@@ -44,6 +44,7 @@ const cards=categories.flatMap((c,i)=>{
 {cards.map(card=><article class="blog-article" data-article-category={card.category} hidden={!!selected&&card.category!==selected.slug}>
 <div class:list={["blog-cover","cover-"+card.index]}>{card.cover?<img src={card.cover} alt="" loading="lazy"/>:<div class="cover-placeholder"><span>ALMU HERNÁNDEZ</span><strong>{card.label}</strong><i></i><small>{en?'Editorial cover in preparation':'Portada editorial en preparación'}</small></div>}</div>
 <p class="blog-meta">{card.label} · {card.date||(en?'Coming soon':'Próximamente')}</p><h2>{card.href?<a href={card.href}>{card.title}</a>:card.title}</h2>
+{card.subtitle && <p class="blog-subtitle">{card.subtitle}</p>}
 </article>)}
 </section>
 </div>
@@ -104,4 +105,6 @@ document.querySelectorAll<HTMLElement>('.blog-library').forEach(library=>{
 }
 @media(max-width:850px){.be-water-art{max-width:min(320px,90%)}}
 @media(prefers-reduced-motion:reduce){.be-water-wave,.water-spray i{animation:none}.water-spray{display:none}}
+
+.blog-article .blog-subtitle{font:italic 400 clamp(14px,1.3vw,16px)/1.5 var(--font-display);color:var(--color-muted);margin:8px 0 0}
 </style>
