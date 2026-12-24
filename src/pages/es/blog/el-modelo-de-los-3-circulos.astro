@@ -1,11 +1,13 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { posts } from '../../../content/blog';
+const post = posts.find(p => p.href.es === '/es/blog/el-modelo-de-los-3-circulos/');
 const title="El modelo de los 3 círculos";
 ---
 <BaseLayout title={title} locale="es" description="Una reflexión sobre el control, la influencia y los límites personales a partir de la experiencia de formar a alumnos en bootcamps.">
 <article class="bw-article">
 <a class="bw-back" href="/es/blog/">Be Water · Volver al blog</a>
-<header><p class="bw-kicker">APRENDER PARA APLICAR</p><h1>{title}</h1><p class="bw-subtitle">No todo depende de ti, pero tampoco todo está fuera de tu alcance.</p><p class="bw-byline">Almu Hernández · <time datetime="2026-04-28">28 de abril de 2026</time></p><p class="bw-republished">Publicado en Be Water el 24 de diciembre de 2026.</p></header>
+<header><p class="bw-kicker">APRENDER PARA APLICAR</p><h1>{title}</h1><p class="bw-subtitle">No todo depende de ti, pero tampoco todo está fuera de tu alcance.</p>{post?.cover && <img class="bw-hero-cover" src={post.cover} alt="Tres círculos concéntricos: berenjena exterior, gris intermedio y amarillo interior." width="900" height="600" fetchpriority="high" decoding="async" />}<p class="bw-byline">Almu Hernández · <time datetime="2026-04-28">28 de abril de 2026</time></p><p class="bw-republished">Publicado en Be Water el 24 de diciembre de 2026.</p></header>
 <h2>El giro (y lo que no me esperaba)</h2>
 <p>Hace dos años le di un giro a mi carrera profesional cuando cambié el papel de analista de datos en empresas por el de formadora de análisis de datos en cursos intensivos.</p>
 <p>Se podría decir que cada uno de esos años equivale a los años de los perros (dicen que 7, no?), porque lo de ser profesor, sí que es un curso intensivo en toda regla.</p>
@@ -92,4 +94,5 @@ const title="El modelo de los 3 círculos";
 .bw-endmatter a{color:#e5bd32;text-decoration:underline;overflow-wrap:anywhere}
 .bw-endmatter cite{font-style:italic}
 .bw-endmatter .bw-rights{border-top:1px solid #62575f;margin-top:24px;padding-top:22px}
+.bw-article .bw-hero-cover{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:contain;margin:24px 0 18px}.bw-article header .bw-byline{margin:0 0 4px;color:#62575f}.bw-article header .bw-republished{margin:0;color:#62575f}
 </style>
