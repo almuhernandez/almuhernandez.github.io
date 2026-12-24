@@ -8,6 +8,7 @@ import '../styles/global.css';
 
 interface Props {
   title: string;
+  noindex?: boolean;
   description?: string;
   locale?: Locale;
   alternates?: Array<{ locale: Locale; href: string }>;
@@ -15,6 +16,7 @@ interface Props {
 
 const {
   title,
+  noindex = false,
   description = site.description,
   locale = site.locale,
   alternates = [],
@@ -31,6 +33,7 @@ const unifiedHeader = ['/services','/es/servicios','/consulting','/es/consultori
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="canonical" href={canonicalURL} />
     {alternates.map((alternate) => (
       <link

@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+const title="¿Qué necesita saber un analista de datos en la era de la IA?";
+---
+<BaseLayout title={title} locale="es" description="Una reflexión sobre las capacidades, el aprendizaje y el criterio del analista de datos en la era de la IA." noindex={true}>
+<article class="bw-article">
+<a class="bw-back" href="/es/blog/">Be Water · Volver al blog</a>
+<header><p class="bw-kicker">DATOS, IA Y NEGOCIO · VERSIÓN PROVISIONAL</p><h1>{title}</h1><p class="bw-byline">Almu Hernández · <time datetime="2026-12-24">24 de diciembre de 2026</time></p><p class="bw-notice">Versión en revisión editorial.</p></header>
+<p>Desde hace tiempo, cuando miro ofertas de empleo relacionadas con el mundo de los datos, tengo la sensación de que cada vez están menos claras las diferencias entre unos perfiles y otros.</p>
+<p>Data Analyst, Data Scientist, Business Analyst, Data Engineer...</p>
+<p>Lees las funciones y los requisitos y, al final, parece que te piden de todo un poco.</p>
+<p>Y ahora tenemos la IA, que nos permite hacer muchas de esas tareas sin necesidad de ejecutarlas nosotros mismos.</p>
+<p>¿Significa eso que necesitamos saber menos? ¿O quizás necesitamos saber otras cosas?</p>
+<p>Creo que merece la pena distinguir entre lo que necesitamos saber hacer y el tiempo que necesitamos dedicar a hacerlo.</p>
+<p>La evolución de las competencias profesionales viene de antes de la IA generativa, como muestra un estudio de ofertas de empleo para analistas entre 2014 y 2018. Y la sensación de que las fronteras entre roles se difuminan no es nueva para mí: ya la tenía cuando trabajaba en Analytics. Siempre me ha parecido importante tener una visión transversal del análisis.</p>
+<h2>¿Cuánto necesitamos saber de cada cosa?</h2>
+<p>Hay una forma de representar las capacidades profesionales que me parece útil para empezar a hablar de esto: el perfil en T. La parte horizontal representa la amplitud de nuestros conocimientos y la vertical, la profundidad en un ámbito concreto.</p>
+<figure><img src="/images/be-water/que-necesita-saber-un-analista-de-datos-en-la-era-de-la-ia/perfil-en-t.png" alt="Perfil en T: amplitud y profundidad de conocimientos." loading="lazy" decoding="async" /><figcaption>Esquema conceptual provisional.</figcaption></figure>
+<p>Pero ¿por qué tendríamos que tener un único ámbito en el que profundizar?</p>
+<p>Digamos que en mi equipo hay un Data Engineer que se ocupa de incorporar los datos a una plataforma. No necesito tener sus mismos conocimientos de infraestructura. Puede haber también un analista especializado en determinadas técnicas estadísticas o un manager que se encargue de presentar los resultados a stakeholders sin conocimientos técnicos.</p>
+<p>Eso cambia las capacidades que necesito desarrollar yo. Me interesa entender cómo encajan todas las piezas y poder resolver los problemas que me corresponden, aunque no sea especialista en cada una de ellas.</p>
+<p>Si lo representamos gráficamente, cada persona podría tener diferentes niveles de profundidad en cada dimensión. Y ese perfil podría cambiar según la empresa, el equipo, el sector o los problemas que necesitemos resolver.</p>
+<figure><img src="/images/be-water/que-necesita-saber-un-analista-de-datos-en-la-era-de-la-ia/mapa-multidimensional.png" alt="Mapa conceptual de capacidades profesionales en varias dimensiones." loading="lazy" decoding="async" /><figcaption>Esquema conceptual provisional.</figcaption></figure>
+<p>No hay una única combinación de conocimientos para ser analista.</p>
+<h2>¿Necesitamos saber menos porque podemos delegar más?</h2>
+<p>Imagina que quieres entender por qué estás perdiendo clientes. Le pides a la IA que haga un dashboard y que escriba las consultas SQL necesarias.</p>
+<p>Si cruzas una tabla de clientes con otra de compras, puedes acabar multiplicando los registros de los clientes que han comprado varias veces. Y la consulta puede ejecutarse perfectamente.</p>
+<p>Si no conoces ese problema, difícilmente vas a tenerlo en cuenta al pedirle a la IA que escriba la consulta o al revisar lo que te devuelve.</p>
+<p>Hay estudios en los que trabajar con IA ha mejorado el desempeño de las personas, y otros en los que la combinación de personas e IA no ha superado al mejor de los dos por separado. Los resultados dependen de la tarea y del contexto; no podemos trasladarlos directamente al trabajo de un analista.</p>
+<p>Para mí, la IA puede reducir el tiempo que dedicamos a ejecutar determinadas tareas, pero eso no implica que necesitemos comprenderlas con menos profundidad. Sin razonamiento lógico, ¿cómo vamos a detectar que algo no cuadra?</p>
+<h2>Se empieza por el final</h2>
+<p>Volvamos al ejemplo de los clientes. Antes de plantearnos cómo construir el dashboard, tendríamos que saber qué queremos conseguir con él.</p>
+<p>¿Qué entendemos por perder un cliente? ¿Cuándo consideramos que lo hemos perdido? Y, sobre todo, ¿qué vamos a hacer con esa información?</p>
+<p>A veces alguien nos pide un análisis y tenemos que investigar si lo que nos pide es realmente lo que necesita.</p>
+<p>A partir de ahí podemos determinar qué datos necesitamos, cómo vamos a obtenerlos, qué metodología utilizar y cómo hacer que el resultado sea aplicable, en palabras de la persona que lo va a recibir. Es entonces cuando tiene sentido elegir las herramientas.</p>
+<figure><img src="/images/be-water/que-necesita-saber-un-analista-de-datos-en-la-era-de-la-ia/proceso-analitico.png" alt="Esquema conceptual del proceso analítico." loading="lazy" decoding="async" /><figcaption>Esquema conceptual provisional.</figcaption></figure>
+<p>Si recorremos ese proceso, aparecen los conocimientos que necesitamos para resolver el problema: negocio, manejo y calidad de datos, SQL, metodologías de análisis, interpretación, visualización y comunicación. También necesitamos entender cómo llegan los datos hasta nosotros y cómo se pueden automatizar los entregables. Los programas formativos y marcos de competencias existentes pueden servirnos de referencia, aunque no todos tengan el mismo propósito ni constituyan un estándar universal.</p>
+<p>No todos los análisis requieren técnicas estadísticas avanzadas. Pero sí necesitamos entender qué podemos concluir de los datos. Que un segmento de clientes abandone más que otro no nos dice necesariamente por qué se produce el abandono.</p>
+<h2>¿Y si cambiamos la manera de aprender Analytics?</h2>
+<p>Si esta es la manera en que abordamos un análisis, ¿por qué no organizar también así el aprendizaje?</p>
+<p>Podemos empezar por aprender todas las funciones de una herramienta de visualización. O podemos empezar por un problema: queremos conocer la rentabilidad de nuestros clientes. A medida que intentamos resolverlo, iremos descubriendo qué conceptos, metodologías y herramientas necesitamos.</p>
+<p>A esto me refiero cuando hablo de conocimiento agnóstico de herramientas. Si entiendo qué significa agregar datos, cómo se relacionan dos tablas o cómo se define un indicador, puedo utilizar ese conocimiento con diferentes herramientas. Tendré que aprender sus particularidades, por supuesto.</p>
+<p>Soy partidaria de hacer las cosas manualmente al menos una vez, porque muchas veces es ahí donde se entiende de verdad. Pero una vez no basta si después no sé explicar lo que he hecho, modificarlo o aplicarlo a otro escenario. La investigación sobre aprendizaje activo y transferencia respalda la importancia de comprender y practicar, sin establecer un número de repeticiones suficiente para todos.</p>
+<p>Y ahora, además de aprender a analizar datos, tenemos que aprender a utilizar la IA como analistas. Qué contexto darle, cómo especificar lo que necesitamos, qué información podemos compartir, cómo comprobar el proceso y con qué criterios vamos a evaluar el resultado.</p>
+<p>Si un alumno me entrega un dashboard, me interesa saber si puede explicar por qué ha elegido esos indicadores y qué haría si cambiase el problema.</p>
+<h2>El MVP de uno mismo</h2>
+<p>Pero, claro, si necesitamos tener una visión transversal y, además, profundizar en diferentes disciplinas, ¿cuándo terminamos de aprender?</p>
+<p>Aquí me gusta aplicar un concepto que utilizamos en el desarrollo de productos: el MVP, o producto mínimo viable.</p>
+<p>¿Por qué no hacer una especie de MVP de nosotros mismos?</p>
+<p>Si estoy preparando una entrevista, por ejemplo, puedo dedicar semanas a aprender todas las herramientas que aparecen en la oferta. O puedo preguntarme primero qué problemas tendría que ser capaz de resolver si consiguiera ese puesto.</p>
+<p>A partir de ahí, puedo decidir qué necesito aprender y con qué profundidad.</p>
+<p>Quizá empiece siendo capaz de resolver un caso básico y luego vaya ampliando esa capacidad: incorporar otras variables, adaptar la solución a diferentes escenarios o abordar problemas más complejos.</p>
+<p>Para mí, ahí está la conexión con el minimalismo. Conocer las posibilidades que existen, tener una base que me permita resolver problemas y disponer de recursos para profundizar cuando lo necesite. Hay conocimientos que no puedo posponer y situaciones en las que necesito recurrir a alguien con más experiencia.</p>
+<p>Lo que me interesa de todo esto es poder ampliar nuestras posibilidades profesionales sin intentar saber de todo ni cerrarnos a un único tipo de puesto.</p>
+<p>Quizá, antes de decidir qué aprender, deberíamos preguntarnos qué queremos ser capaces de resolver.</p>
+<h2>Referencias del borrador (provisionales)</h2>
+<p class="reference">[1] Dong, T. y Triche, J. (2020). A Longitudinal Analysis of Job Skills for Entry-Level Data Analysts. Journal of Information Systems Education, 31(4), 312–326. <a href="https://jise.org/Volume31/n4/JISEv31n4p312.html">https://jise.org/Volume31/n4/JISEv31n4p312.html</a></p>
+<p class="reference">[2] Vaccaro, M., Almaatouq, A. y Malone, T. W. (2024). When combinations of humans and AI are useful: A systematic review and meta-analysis. Nature Human Behaviour. <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11659167/">https://pmc.ncbi.nlm.nih.gov/articles/PMC11659167/</a></p>
+<p class="reference">[3] Brynjolfsson, E., Li, D. y Raymond, L. R. (2025). Generative AI at Work. The Quarterly Journal of Economics, 140(2), 889–942. <a href="https://doi.org/10.1093/qje/qjae044">https://doi.org/10.1093/qje/qjae044</a></p>
+<p class="reference">[4] Google Data Analytics Professional Certificate: <a href="https://www.coursera.org/professional-certificates/google-data-analytics">https://www.coursera.org/professional-certificates/google-data-analytics</a> ; IBM Data Analyst: <a href="https://www.coursera.org/professional-certificates/ibm-data-analyst">https://www.coursera.org/professional-certificates/ibm-data-analyst</a> ; Microsoft, guía PL-300: <a href="https://learn.microsoft.com/es-es/credentials/certifications/resources/study-guides/pl-300">https://learn.microsoft.com/es-es/credentials/certifications/resources/study-guides/pl-300</a> . Programas consultados en investigación el 22/12/2026.</p>
+<p class="reference">[5] Freeman et al. (2014). Active learning increases student performance in science, engineering, and mathematics. PNAS. <a href="https://pubmed.ncbi.nlm.nih.gov/24821756/">https://pubmed.ncbi.nlm.nih.gov/24821756/</a></p>
+<p class="reference">[6] National Research Council (2000). How People Learn: Brain, Mind, Experience, and School. Capítulo Learning and Transfer. <a href="https://www.nationalacademies.org/read/9853/chapter/6">https://www.nationalacademies.org/read/9853/chapter/6</a></p>
+<aside class="bw-rights"><h2>Cómo citar este artículo</h2><p>Hernández, A. (2026). {title} Be Water. <a href="/es/blog/que-necesita-saber-un-analista-de-datos-en-la-era-de-la-ia/">https://almuhernandez.com/es/blog/que-necesita-saber-un-analista-de-datos-en-la-era-de-la-ia/</a></p><p>© Almu Hernández. Todos los derechos reservados.</p></aside>
+</article>
+</BaseLayout>
+<style>
+.bw-article{max-width:780px;margin:0 auto;padding:clamp(36px,6vw,90px) clamp(10px,3vw,30px);font:400 18px/1.8 'DM Sans',Arial,sans-serif;overflow-wrap:break-word}.bw-article h1,.bw-article h2{font-family:'Playfair Display',Georgia,serif;color:#4b123b;font-weight:400;line-height:1.2}.bw-article h1{font-size:clamp(36px,5vw,62px);margin:18px 0}.bw-article h2{font-size:clamp(26px,3vw,38px);margin:48px 0 20px}.bw-article p{margin:0 0 1.15em}.bw-kicker,.bw-byline,.bw-back,.bw-notice{font-size:13px}.bw-kicker{letter-spacing:.1em;color:#4b123b}.bw-article header{margin:25px 0 36px}.bw-article figure{margin:32px 0}.bw-article img{display:block;width:100%;height:auto}.bw-article figcaption,.reference,.bw-rights{font-size:14px}.bw-article figcaption{color:#62575f;margin-top:8px}.bw-rights{border-top:1px solid #d5c7bf;margin-top:48px}.bw-rights h2{font-size:24px}
+</style>
