@@ -5,8 +5,8 @@ export const categories = [
  {slug:'datos-ia',title:{es:'Datos, IA y negocio',en:'Data, AI & Business'},symbol:'✳'},
  {slug:'docencia',title:{es:'Vida consciente',en:'Conscious living'},symbol:'▤'}
 ] as const;
-export type BlogPost = { title: Record<'es'|'en',string>; href: Record<'es'|'en',string>; date: string; symbol: string; category: typeof categories[number]['slug']; featured?: boolean; cover?: string };
-export const posts: BlogPost[] = [{"title":{"es":"El modelo de los 3 círculos","en":"El modelo de los 3 círculos"},"href":{"es":"/es/blog/el-modelo-de-los-3-circulos/","en":"/es/blog/el-modelo-de-los-3-circulos/"},"date":"2026-04-28","symbol":"⌁","category":"aprendizaje","featured":true,"cover":"/images/be-water/el-modelo-de-los-3-circulos/portada.svg"}];
+export type BlogPost = { title: Record<'es'|'en',string>; href: Record<'es'|'en',string>; date: string; symbol: string; category: typeof categories[number]['slug']; featured?: boolean; cover?: string; subtitle?: Partial<Record<'es'|'en',string>> };
+export const posts: BlogPost[] = [{"title":{"es":"El modelo de los 3 círculos","en":"El modelo de los 3 círculos"},"subtitle":{"es":"No todo depende de ti, pero tampoco todo está fuera de tu alcance."},"href":{"es":"/es/blog/el-modelo-de-los-3-circulos/","en":"/es/blog/el-modelo-de-los-3-circulos/"},"date":"2026-04-28","symbol":"⌁","category":"aprendizaje","featured":true,"cover":"/images/be-water/el-modelo-de-los-3-circulos/portada.svg"}];
 export const latestPosts = () => [...posts].sort((a,b)=>b.date.localeCompare(a.date));
 export const featuredPosts = () => latestPosts().filter(p=>p.featured);
 
