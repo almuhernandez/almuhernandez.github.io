@@ -878,3 +878,9 @@ footer .footer-linkedin svg{display:block}
 
 /* Be Water: full-width introduction and contact, with an inset article grid. */
 main:has(> .blog-library){width:100%;max-width:none;padding:0;margin-inline:0}
+
+/* Compact desktop navigation; keep the mobile grid and language separator. */
+@media (min-width: 901px) {
+  .site-header .primary-navigation { column-gap: clamp(0.4rem, 0.8vw, 0.75rem); }
+  .site-header .primary-navigation > .nav-main-item > a { padding-inline: 0.45rem; }
+}
