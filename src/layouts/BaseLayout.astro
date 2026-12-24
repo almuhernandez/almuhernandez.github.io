@@ -1,6 +1,7 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import JourneyContact from '../components/JourneyContact.astro';
 import { site } from '../content/site';
 import type { Locale } from '../content/i18n';
 import '../styles/global.css';
@@ -55,6 +56,10 @@ const unifiedHeader = ['/services','/es/servicios','/consulting','/es/consultori
     <main id="contenido">
       <slot />
     </main>
+    <JourneyContact locale={locale} />
     <Footer locale={locale} />
   </body>
 </html>
+<style is:global>
+body > footer{background:#f1e8de;margin-top:0;width:100%;padding:1.5rem clamp(24px,7vw,110px);box-sizing:border-box}
+</style>

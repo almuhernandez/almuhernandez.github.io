@@ -1,6 +1,5 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import JourneyContact from './JourneyContact.astro';
 import { caseStudyPath } from '../content/i18n';
 import type { Locale } from '../content/i18n';
 interface Props {locale:Locale; kind:'consulting'|'training'|'teaching'|'hub'}
@@ -110,7 +109,7 @@ const talkPhotos=[coverPhotos.auditorium,localPhoto('/images/service-teaching-sc
 </>}
 
 </>}
-</div><JourneyContact locale={locale}/></div>
+</div></div>
 </BaseLayout>
 <script>
 document.querySelectorAll<HTMLImageElement>('.mag-cover img[data-fallback]').forEach(img=>{const fallback=()=>{const src=img.dataset.fallback;if(src&&!img.src.endsWith(src)){img.src=src}};img.addEventListener('error',fallback);if(img.complete&&!img.naturalWidth)fallback()});

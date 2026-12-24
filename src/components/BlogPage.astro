@@ -1,5 +1,4 @@
 ---
-import JourneyContact from './JourneyContact.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import type { Locale } from '../content/i18n';
 import { categories, latestPosts, blogMockups } from '../content/blog';
@@ -48,7 +47,7 @@ const cards=categories.flatMap((c,i)=>{
 </article>)}
 </section>
 </div>
-<JourneyContact locale={locale}/>
+
 </BaseLayout>
 <script>
 document.querySelectorAll<HTMLElement>('.blog-library').forEach(library=>{
