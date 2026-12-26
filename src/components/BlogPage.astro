@@ -17,7 +17,7 @@ const cards=categories.flatMap((c,i)=>{
  [{category:c.slug,label:c.title[locale],title:en?'Article in preparation':'Artículo en preparación',subtitle:undefined,href:'',date:'',cover:undefined,index:i}];
 });
 ---
-<BaseLayout title={selected?`${selected.title[locale]} · Be Water`:(en?'Be Water · Ideas, knowledge and critical thinking':'Be Water · Ideas, conocimiento y pensamiento crítico')} locale={locale} description={en?'Articles and reflections on learning, data, AI, business and life.':'Artículos y reflexiones sobre aprendizaje, datos, IA, negocio y vida.'} alternates={[{locale:'en',href:'/blog/'},{locale:'es',href:'/es/blog/'}]}>
+<BaseLayout hideContact title={selected?`${selected.title[locale]} · Be Water`:(en?'Be Water · Ideas, knowledge and critical thinking':'Be Water · Ideas, conocimiento y pensamiento crítico')} locale={locale} description={en?'Articles and reflections on learning, data, AI, business and life.':'Artículos y reflexiones sobre aprendizaje, datos, IA, negocio y vida.'} alternates={[{locale:'en',href:'/blog/'},{locale:'es',href:'/es/blog/'}]}>
 <div class="blog-library" data-initial={selected?.slug??'all'}>
 <section class="blog-intro" aria-labelledby="be-water-title">
   <div class="be-water-inner">
@@ -35,7 +35,6 @@ const cards=categories.flatMap((c,i)=>{
       <img class="be-water-wave" src="/images/be-water-waves-v2.png" alt="" width="1536" height="1024" fetchpriority="high"/>
     </div>
   </div>
-<BeWaterSubscribe locale={locale} />
 </section>
 <div class="blog-filters" role="group" aria-label={en?'Filter ideas':'Filtrar ideas'}>
 <button type="button" data-category="all" aria-pressed={!selected}>{en?'All ideas':'Todas las ideas'}</button>
@@ -50,6 +49,7 @@ const cards=categories.flatMap((c,i)=>{
 </section>
 </div>
 
+<div class="blog-subscription"><BeWaterSubscribe locale={locale} /></div>
 </BaseLayout>
 <script>
 document.querySelectorAll<HTMLElement>('.blog-library').forEach(library=>{
@@ -86,4 +86,5 @@ document.querySelectorAll<HTMLElement>('.blog-library').forEach(library=>{
 @media(max-width:850px){.be-water-art{max-width:min(320px,90%)}}
 
 .blog-article .blog-subtitle{font:italic 400 clamp(14px,1.3vw,16px)/1.5 var(--font-display);color:var(--color-muted);margin:8px 0 0}
+.blog-subscription{background:#1b191b;padding:clamp(12px,2vw,24px) clamp(18px,5vw,75px) clamp(24px,4vw,48px)}
 </style>
