@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
+import BeWaterSubscribe from '../../../components/BeWaterSubscribe.astro';
 import { posts } from '../../../content/blog';
 const post = posts.find(p => p.href.es === '/es/blog/el-modelo-de-los-3-circulos/');
 const title="El modelo de los 3 círculos";
@@ -83,6 +84,7 @@ const title="El modelo de los 3 círculos";
 <p>Publicado originalmente el 28 de abril de 2026 en Substack: <a href="https://almuhernandez.substack.com/p/el-modelo-de-los-3-circulos">https://almuhernandez.substack.com/p/el-modelo-de-los-3-circulos</a></p>
 <p>© Almu Hernández. Todos los derechos reservados.</p>
 <aside class="bw-rights"><h2>Cómo citar este artículo</h2><p>Hernández, A. (2026). <cite>{title}</cite>. Be Water. <a href="/es/blog/el-modelo-de-los-3-circulos/">https://almuhernandez.com/es/blog/el-modelo-de-los-3-circulos/</a></p></aside></section>
+<BeWaterSubscribe locale="es" />
 </article>
 </BaseLayout>
 <style>
