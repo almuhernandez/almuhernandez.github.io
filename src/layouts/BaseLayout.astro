@@ -9,6 +9,7 @@ import '../styles/global.css';
 interface Props {
   title: string;
   noindex?: boolean;
+  hideContact?: boolean;
   description?: string;
   locale?: Locale;
   alternates?: Array<{ locale: Locale; href: string }>;
@@ -17,6 +18,7 @@ interface Props {
 const {
   title,
   noindex = false,
+  hideContact = false,
   description = site.description,
   locale = site.locale,
   alternates = [],
@@ -59,7 +61,7 @@ const unifiedHeader = ['/services','/es/servicios','/consulting','/es/consultori
     <main id="contenido">
       <slot />
     </main>
-    <JourneyContact locale={locale} />
+    {!hideContact && <JourneyContact locale={locale} />}
     <Footer locale={locale} />
   </body>
 </html>
