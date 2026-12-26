@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import BeWaterSubscribe from './BeWaterSubscribe.astro';
 import type { Locale } from '../content/i18n';
 import { categories, latestPosts, blogMockups } from '../content/blog';
 interface Props { locale: Locale; category?: string }
@@ -34,6 +35,7 @@ const cards=categories.flatMap((c,i)=>{
       <img class="be-water-wave" src="/images/be-water-waves-v2.png" alt="" width="1536" height="1024" fetchpriority="high"/>
     </div>
   </div>
+<BeWaterSubscribe locale={locale} />
 </section>
 <div class="blog-filters" role="group" aria-label={en?'Filter ideas':'Filtrar ideas'}>
 <button type="button" data-category="all" aria-pressed={!selected}>{en?'All ideas':'Todas las ideas'}</button>
